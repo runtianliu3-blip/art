@@ -1,5 +1,5 @@
 /**
- * 讲舞堂官网 — 公共组件渲染与页面交互逻辑
+ * 南京艺术培训机构官网 — 公共组件渲染与页面交互逻辑
  */
 
 (function () {
@@ -595,7 +595,7 @@
 
       if (errorEl) errorEl.textContent = "";
 
-      const refCode = "JWT-" + Math.floor(100000 + Math.random() * 900000);
+      const refCode = "NJA-" + Math.floor(100000 + Math.random() * 900000);
       lastRefCode = refCode;
       const refCodeEl = document.getElementById("booking-ref-code");
       if (refCodeEl) refCodeEl.textContent = refCode;

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   讲舞堂官网 — 全局文字字体与精炼比例排版系统 (typography-2026.css v2)
+   南京艺术培训机构官网 — 全局文字字体与精炼比例排版系统 (typography-2026.css v2)
    核心规范：
    1. 100% 本地自托管 Noto Serif SC (思源宋体 500/600/700) + Cormorant Garamond，
       离线秒开、字形挺拔，彻底告别断连回退成细弱旧宋体 (STSong)。
@@ -62,6 +62,12 @@ p, li, blockquote {
   font-weight: 600;
   letter-spacing: 0.16em;
   color: #FAF6F0;
+}
+
+@media (max-width: 480px) {
+  .site-header .brand-logo {
+    font-size: clamp(1.15rem, 5vw, 1.42rem);
+  }
 }
 
 .brand-logo-sub {

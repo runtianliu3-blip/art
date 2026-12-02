@@ -1,5 +1,5 @@
 /**
- * 讲舞堂 (JIANG WU TANG) 全站内容与素材配置文件
+ * 南京艺术培训机构 (NANJING ARTS TRAINING) 全站内容与素材配置文件
  * --------------------------------------------------------------------------
  * 后期调整说明：
  * 1. 所有图片统一存放在 ./assets/images/ 目录下，直接替换同名图片即可自动生效；
@@ -9,12 +9,11 @@
 
 window.SITE_DATA = {
   brand: {
-    name: "讲舞堂",
-    englishName: "JIANG WU TANG ART ACADEMY",
+    name: "南京艺术培训机构",
+    englishName: "NANJING ARTS TRAINING",
     slogan: "让热爱 成为你的作品",
     subSlogan: "舞蹈与美术课程",
     phone: "400-860-2026",
-    wechat: "JiangWuTang_Art",
     hours: "周二至周日 09:30 - 21:00（周一教研闭馆）",
     campuses: [
       {
@@ -39,7 +38,7 @@ window.SITE_DATA = {
     kicker: "GROWTH STORY · 从练习到作品",
     headline: "每一次练习，\n都在走向你的舞台与展墙",
     description:
-      "在讲舞堂，我们不复制流水线式的速成模板。从阳光把杆与石膏写生的第一堂基本功，到剧目呼吸与油彩肌理的反复打磨，直至站上年度大剧场聚光灯下、将画作挂上美术馆展墙——让每一份热爱真正成为作品。",
+      "在南京艺术培训机构，我们不复制流水线式的速成模板。从阳光把杆与石膏写生的第一堂基本功，到剧目呼吸与油彩肌理的反复打磨，直至站上年度大剧场聚光灯下、将画作挂上美术馆展墙——让每一份热爱真正成为作品。",
     steps: [
       {
         index: "01",
@@ -243,7 +242,7 @@ window.SITE_DATA = {
       year: "2026 秋季大剧场专场",
       wide: true,
       image: "./assets/images/showcase-stage.jpg",
-      story: "历时五个月排练打磨，36名不同年龄段的讲舞堂学员登上专业大剧场舞台，以流动的绯红长绸与张力十足的肢体语言诠释生命破茧瞬间。"
+      story: "历时五个月排练打磨，36名不同年龄段的南京艺术培训机构学员登上专业大剧场舞台，以流动的绯红长绸与张力十足的肢体语言诠释生命破茧瞬间。"
     },
     {
       id: "show-2",
@@ -287,7 +286,7 @@ window.SITE_DATA = {
       category: "exhibition",
       categoryLabel: "年度策展 · 美术馆现场",
       author: "少儿与成人美术部 128件原作参展",
-      mentor: "策展团队：讲舞堂美育教研组",
+      mentor: "策展团队：南京艺术培训机构美育教研组",
       year: "2026 美术馆公开展览",
       wide: true,
       image: "./assets/images/showcase-exhibition.jpg",
