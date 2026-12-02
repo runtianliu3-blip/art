@@ -1,0 +1,386 @@
+/* ==========================================================================
+   讲舞堂官网 — 全局文字字体与精炼比例排版系统 (typography-2026.css v2)
+   核心规范：
+   1. 100% 本地自托管 Noto Serif SC (思源宋体 500/600/700) + Cormorant Garamond，
+      离线秒开、字形挺拔，彻底告别断连回退成细弱旧宋体 (STSong)。
+   2. 全站字号按建筑画册模数精炼收拢（克制不喧哗，彻底消除偏大压迫感）：
+      - 首页巨幕主标 ~68px · 内页主标 ~42–46px · 章节标题 ~32–36px · 卡片标题 ~19–22px · 正文 14–15px
+   3. 统一 CJK 中西文混排光学字距、标点挤压 (palt)、等宽数字 (tabular-nums) 与平衡换行。
+   4. 整行遮罩揭幕 (.split-line-mask / .split-line-inner)，完美保留原生字距与标点对齐。
+   ========================================================================== */
+
+@import url("../assets/fonts/cormorant/400.css");
+@import url("../assets/fonts/cormorant/500.css");
+@import url("../assets/fonts/cormorant/600.css");
+@import url("../assets/fonts/noto-serif-sc/500.css");
+@import url("../assets/fonts/noto-serif-sc/600.css");
+@import url("../assets/fonts/noto-serif-sc/700.css");
+
+:root {
+  --font-serif: "Cormorant Garamond", "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --text-on-dark: #F7F3EC;
+  --text-on-dark-muted: rgba(247, 243, 236, 0.78);
+  --text-on-dark-subtle: rgba(247, 243, 236, 0.58);
+  --text-primary: #171412;
+  --text-secondary: #474039;
+  --text-muted: #70675D;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.82;
+  font-feature-settings: "kern" 1, "palt" 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3,
+.brand-logo,
+.hero-title,
+.section-title,
+.course-hero-title,
+.page-hero-title,
+.portal-card-title,
+.fan-headline,
+.sw-top-title,
+.ring-hero-title {
+  font-family: var(--font-serif);
+  font-feature-settings: "kern" 1, "palt" 1;
+  text-wrap: balance;
+}
+
+p, li, blockquote {
+  text-wrap: pretty;
+}
+
+/* 顶部导航与品牌字标：精致克制、高辨识度 */
+.brand-logo {
+  font-size: 1.42rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: #FAF6F0;
+}
+
+.brand-logo-sub {
+  font-family: var(--font-serif);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  color: rgba(214, 182, 134, 0.88);
+}
+
+.nav-link {
+  font-size: 0.88rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  color: rgba(247, 243, 236, 0.84);
+}
+
+.site-header .btn-primary {
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  padding: 8px 18px;
+}
+
+/* 首页首屏主标：收拢至黄金比例（~68px 上限），与青铜舞者构图留出从容呼吸区 */
+.hero-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  color: #D8B480;
+}
+
+.hero-title,
+body.home-flagship .hero-title {
+  font-size: clamp(2.55rem, 4.15vw, 4.15rem);
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: 0.06em;
+  margin-bottom: 20px;
+  text-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+}
+
+.hero-subtitle,
+body.home-flagship .hero-subtitle {
+  font-size: clamp(0.95rem, 1.15vw, 1.08rem);
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  margin-bottom: 34px;
+  color: rgba(247, 243, 236, 0.86);
+}
+
+.hero-vertical-seal {
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.42em;
+  color: rgba(247, 243, 236, 0.64);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.75);
+}
+
+.hero-dock-num {
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+}
+
+.hero-dock-name {
+  font-size: 1.02rem;
+  font-weight: 600;
+}
+
+.hero-dock-sub {
+  font-size: 0.78rem;
+}
+
+/* 巨幕动能排版幕间带：精炼为高级杂志走马灯比例，告别巨幅广告牌压迫感 */
+.kinetic-word-solid,
+.kinetic-word-outline {
+  font-size: clamp(1.55rem, 2.45vw, 2.5rem);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+}
+
+.stage-curtain-mark {
+  font-size: clamp(1.65rem, 2.6vw, 2.3rem);
+  font-weight: 600;
+}
+
+/* 首页双翼门户卡片标题：精致画廊展签字号 */
+.portal-card-en {
+  font-family: var(--font-serif);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: rgba(23, 20, 18, 0.72);
+}
+
+.portal-card-title {
+  font-size: clamp(1.48rem, 2vw, 1.95rem);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.24;
+}
+
+.portal-card-footer {
+  font-size: 0.86rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  color: rgba(23, 20, 18, 0.82);
+}
+
+body.home-flagship .portal-card-en {
+  color: #D8B480;
+}
+
+body.home-flagship .portal-card-title {
+  color: #FAF6F0;
+  text-shadow: 0 6px 22px rgba(0, 0, 0, 0.52);
+}
+
+body.home-flagship .portal-card-footer {
+  color: rgba(247, 243, 236, 0.82);
+}
+
+/* 内页首屏主标：安静稳重的艺术画册比例（~40–45px 上限） */
+.course-hero-title,
+.inside-page .page-hero-title {
+  font-size: clamp(1.9rem, 2.85vw, 2.8rem);
+  font-weight: 600;
+  line-height: 1.24;
+  letter-spacing: 0.05em;
+}
+
+.course-page--art .course-hero-title,
+.booking-page .page-hero-title {
+  font-size: clamp(1.85rem, 2.6vw, 2.55rem);
+  line-height: 1.26;
+}
+
+/* 全站章节二级标题：统一收拢至 30–36px 黄金画册区间 */
+.section-title,
+.dual-portal-intro-title,
+.folder-shelf-title,
+.course-page :is(.course-catalog, .course-method, .course-mentors) .section-title,
+.cta-banner .section-title {
+  font-size: clamp(1.48rem, 2.1vw, 2.02rem);
+  font-weight: 600;
+  line-height: 1.28;
+  letter-spacing: 0.05em;
+}
+
+.fan-headline {
+  font-size: clamp(1.62rem, 2.3vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.26;
+  letter-spacing: 0.05em;
+}
+
+.sw-top-title {
+  font-size: clamp(1.6rem, 2.25vw, 2.2rem);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+}
+
+.showcase-page .ring-hero-title {
+  font-size: clamp(1.45rem, 1.95vw, 1.92rem);
+  font-weight: 600;
+}
+
+.booking-page .booking-form-heading h2,
+.booking-page .booking-success h3 {
+  font-size: clamp(1.36rem, 1.8vw, 1.68rem);
+  font-weight: 600;
+}
+
+.booking-page .info-panel-title {
+  font-size: clamp(1.16rem, 1.45vw, 1.36rem);
+  font-weight: 600;
+}
+
+/* 全站导语与正文：清晰舒展、舒适读距 */
+.section-desc,
+.course-hero-lead,
+.page-hero-lead,
+.fan-description {
+  font-size: clamp(0.9rem, 0.98vw, 0.96rem);
+  line-height: 1.86;
+}
+
+/* 课程卡片、作品卡片、导师卡片与展厅标题分级 */
+.course-card-title {
+  font-size: 1.18rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.course-page .course-catalog .course-card-title {
+  font-size: clamp(1.28rem, 1.65vw, 1.55rem);
+}
+
+.mentor-name {
+  font-size: 1.28rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.showcase-title {
+  font-size: 1.08rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.folder-copy-title {
+  font-size: 1.22rem;
+  font-weight: 600;
+}
+
+.sw-active-title {
+  font-size: clamp(1.18rem, 1.55vw, 1.45rem);
+  font-weight: 600;
+}
+
+.sw-big-counter {
+  font-size: clamp(1.6rem, 2.3vw, 2.15rem);
+}
+
+.ring-active-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.step-index {
+  font-size: 1.72rem;
+}
+
+.step-title {
+  font-size: 1.06rem;
+  font-weight: 600;
+}
+
+.course-card-desc,
+.mentor-bio,
+.step-desc,
+.sw-active-story {
+  font-size: 0.88rem;
+  line-height: 1.82;
+}
+
+.course-meta,
+.course-schedule-info,
+.showcase-author,
+.mentor-Alma,
+.ring-active-author {
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+}
+
+/* 暗底导览标与统计数：等宽优雅大衬线数字 */
+.sw-top-left,
+.sw-top-right,
+.folder-shelf-kicker,
+.chapter-dock-current,
+.chapter-dock-link,
+.ring-active-cat,
+.showcase-cat {
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+}
+
+.sw-big-counter,
+.lightbox-counter,
+.step-index,
+.fan-milestone-num,
+.stage-curtain-num,
+.form-step-num,
+.invitation-code-value,
+.booking-history-item code,
+.showcase-story-num,
+.hero-dock-num {
+  font-family: var(--font-serif);
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "lnum" 1, "tnum" 1, "kern" 1;
+}
+
+/* --------------------------------------------------------------------------
+   整行遮罩揭幕 (.split-line-mask / .split-line-inner)
+   替代逐字拆盒：100% 保留思源宋体原生光学字距与标点对齐，动画更高级从容
+   -------------------------------------------------------------------------- */
+.booking-page .page-hero-title span.split-line-mask,
+.booking-page .page-hero-title span.split-line-inner {
+  display: block;
+}
+
+.split-line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.split-line-inner {
+  display: block;
+  transform: translate3d(0, 108%, 0);
+  opacity: 0;
+  transition:
+    transform 0.95s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.72s ease;
+  transition-delay: var(--line-delay, 0ms);
+  will-change: transform, opacity;
+}
+
+.is-split-visible .split-line-inner {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .split-line-inner {
+    transform: none !important;
+    opacity: 1 !important;
+    transition: none !important;
+  }
+}

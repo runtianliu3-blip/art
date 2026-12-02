@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>讲舞堂 — 让热爱成为你的作品 | 舞蹈与美术艺术培训官网</title>
+  <meta name="description" content="讲舞堂专注高品质舞蹈与美术艺术培训，涵盖中国舞、芭蕾形体、现代舞、学院素描、油画色彩、东方水墨及少儿美育课程。" />
+  <link rel="stylesheet" href="./css/styles.css" />
+  <link rel="stylesheet" href="./css/motion.css" />
+  <link rel="stylesheet" href="./css/vibe-interactions.css" />
+  <link rel="stylesheet" href="./css/fx-2026.css" />
+  <link rel="stylesheet" href="./css/flagship-2026.css" />
+  <link rel="stylesheet" href="./css/typography-2026.css" />
+</head>
+<body class="home-flagship">
+  <!-- 剧场开幕仪式帷幕（单次会话仅优雅掀幕 0.85s，不拖慢回访） -->
+  <div class="stage-curtain" id="stage-curtain" aria-hidden="true">
+    <div class="stage-curtain-mark">讲舞堂</div>
+    <div class="stage-curtain-sub">DANCE CONSERVATORY · FINE ARTS ATELIER</div>
+    <div class="stage-curtain-meter"><div class="stage-curtain-fill"></div></div>
+    <div class="stage-curtain-num">00</div>
+  </div>
+  <!-- 顶部导航栏 (严格对齐设计稿结构) -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand-logo" aria-label="讲舞堂首页">
+        <span>讲舞堂</span>
+        <span class="brand-logo-sub">Dance &amp; Fine Arts</span>
+      </a>
+
+      <button class="mobile-menu-toggle" type="button" data-mobile-toggle aria-label="展开导航菜单" aria-expanded="false" aria-controls="main-nav-links"></button>
+
+      <nav class="nav-wrap" data-nav-wrap aria-label="主导航">
+        <ul class="nav-links" id="main-nav-links">
+          <li><a href="./dance.html" class="nav-link">舞蹈课程</a></li>
+          <li><a href="./art.html" class="nav-link">美术课程</a></li>
+          <li><a href="./showcase.html" class="nav-link">学员风采</a></li>
+        </ul>
+        <a href="./booking.html" class="btn btn-primary">预约体验课</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="hero-stage" class="hero-section" data-webgl-silk="0.72">
+      <div class="hero-bg-wrap">
+        <img src="./assets/images/hero-stage.jpg" alt="" class="hero-bg-img" width="1376" height="768" fetchpriority="high" />
+      </div>
+      <div class="hero-spotlight" aria-hidden="true"></div>
+      <div class="container">
+        <div class="hero-content">
+          <span class="hero-eyebrow">JIANG WU TANG · 当代艺术美育殿堂</span>
+          <h1 class="hero-title">让热爱<br />成为你的作品</h1>
+          <p class="hero-subtitle">舞蹈与美术课程</p>
+          <div class="hero-actions">
+            <a href="#course-entries" class="btn btn-primary btn-lg">探索课程</a>
+            <a href="./booking.html" class="btn-editorial-link">预约到店体验 <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <div class="hero-vertical-seal" aria-hidden="true">身韵 · 笔意 · 剧场</div>
+      </div>
+
+      <!-- 100svh 剧场底部悬浮玻璃门户直达条（0滚动直达双学院、3D展厅与实时舞台追光遥测） -->
+      <div class="hero-portal-dock" aria-label="首屏快捷直达通道">
+        <div class="hero-portal-dock-inner">
+          <a href="./dance.html" class="hero-dock-portal">
+            <div>
+              <span class="hero-dock-num">01 / DANCE CONSERVATORY</span>
+              <strong class="hero-dock-name">舞蹈课程</strong>
+              <span class="hero-dock-sub">中国舞 · 芭蕾形体 · 现代舞</span>
+            </div>
+            <span class="hero-dock-arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <a href="./art.html" class="hero-dock-portal">
+            <div>
+              <span class="hero-dock-num">02 / FINE ARTS ATELIER</span>
+              <strong class="hero-dock-name">美术课程</strong>
+              <span class="hero-dock-sub">学院素描 · 油画色彩 · 当代水墨</span>
+            </div>
+            <span class="hero-dock-arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <a href="./showcase.html" class="hero-dock-portal">
+            <div>
+              <span class="hero-dock-num">03 / 3D EXHIBITION HALL</span>
+              <strong class="hero-dock-name">学员风采</strong>
+              <span class="hero-dock-sub">3D 环形画廊 · 公演与年度联展</span>
+            </div>
+            <span class="hero-dock-arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <div class="hero-dock-status">
+            <div class="hero-telemetry">
+              <span class="hero-telemetry-label">Stage Spotlight</span>
+              <span class="hero-telemetry-state" id="hero-telemetry-state">舞台待机 · 移动鼠标追光</span>
+            </div>
+            <button type="button" class="hud-pill-toggle" id="hero-motion-toggle" aria-pressed="false">暂停互动</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 巨幕动能排版幕间带（随 Lenis 滚动速度动态加速与微倾斜） -->
+    <div class="kinetic-marquee-band" aria-hidden="true">
+      <div class="kinetic-marquee-track" id="kinetic-marquee-track">
+        <div class="kinetic-marquee-item">
+          <span class="kinetic-word-solid">让热爱成为你的作品</span>
+          <span class="kinetic-diamond"></span>
+          <span class="kinetic-word-outline">JIANG WU TANG</span>
+          <span class="kinetic-diamond"></span>
+          <span class="kinetic-word-solid">身体是流动的雕塑</span>
+          <span class="kinetic-diamond"></span>
+          <span class="kinetic-word-outline">DANCE &amp; FINE ARTS</span>
+          <span class="kinetic-diamond"></span>
+          <span class="kinetic-word-solid">画布是凝固的舞蹈</span>
+          <span class="kinetic-diamond"></span>
+        </div>
+        <div class="kinetic-marquee-item">
+          <span class="kinetic-word-solid">让热爱成为你的作品</span>
+          <span class="kinetic-diamond"></span>
+          <span class="kinetic-word-outline">JIANG WU TANG</span>
+          <span class="kinetic-diamond"></span>
+          <span class="kinetic-word-solid">身体是流动的雕塑</span>
+          <span class="kinetic-diamond"></span>
+          <span class="kinetic-word-outline">DANCE &amp; FINE ARTS</span>
+          <span class="kinetic-diamond"></span>
+          <span class="kinetic-word-solid">画布是凝固的舞蹈</span>
+          <span class="kinetic-diamond"></span>
+        </div>
+      </div>
+    </div>
+
+    <section id="course-entries" class="dual-portal-section" aria-label="课程入口">
+      <div class="container">
+        <div class="dual-portal-intro">
+          <div>
+            <span class="hero-eyebrow" style="margin-bottom: 10px;">02 / DUAL CONSERVATORIES · 双翼学院</span>
+            <h2 class="dual-portal-intro-title">动静相生 · 舞蹈与美术双学院</h2>
+          </div>
+          <p class="dual-portal-intro-note">轻移鼠标拂过巨幅展框，感受 WebGL 实时液态绸缎水波</p>
+        </div>
+      </div>
+      <div class="container dual-portal-grid">
+        <a href="./dance.html" class="portal-card portal-card--dance" data-webgl-ripple>
+          <div class="portal-card-media">
+            <img src="./assets/images/card-dance.jpg" alt="" width="1376" height="768" decoding="async" />
+          </div>
+          <div class="portal-card-content">
+            <div>
+              <span class="portal-card-en">Dance Conservatory</span>
+              <h3 class="portal-card-title">舞蹈课程</h3>
+              <span class="portal-card-footer">中国舞 · 芭蕾 · 现代舞</span>
+            </div>
+            <span class="portal-card-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12h17m-6-6 6 6-6 6" /></svg>
+            </span>
+          </div>
+        </a>
+
+        <a href="./art.html" class="portal-card portal-card--art" data-webgl-ripple>
+          <div class="portal-card-media">
+            <img src="./assets/images/card-art.jpg" alt="" width="1376" height="768" decoding="async" />
+          </div>
+          <div class="portal-card-content">
+            <div>
+              <span class="portal-card-en">Fine Arts Atelier</span>
+              <h3 class="portal-card-title">美术课程</h3>
+              <span class="portal-card-footer">素描 · 油画 · 水墨</span>
+            </div>
+            <span class="portal-card-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12h17m-6-6 6 6-6 6" /></svg>
+            </span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 动效一：课程入口下一屏「滚动展开的扇形卡片」 (练习 → 排练或创作 → 成果展示 → 预约体验课) -->
+    <section id="story-fan-section" class="fan-story-section" aria-label="从日常练习到舞台作品成长故事">
+      <!-- 动态滚动剧场 (GSAP ScrollTrigger 驱动) -->
+      <div class="fan-pin-stage" id="fan-pin-stage">
+        <div class="fan-progress-bar" role="status" aria-label="艺术成长阶段">
+          <span class="fan-step-pill active" data-fan-pill="0">01 · 日常练习</span>
+          <span class="fan-step-sep" aria-hidden="true"></span>
+          <span class="fan-step-pill" data-fan-pill="1">02 · 排练与创作</span>
+          <span class="fan-step-sep" aria-hidden="true"></span>
+          <span class="fan-step-pill" data-fan-pill="2">03 · 成果展示</span>
+        </div>
+
+        <!-- 最终收拢落位双栏容器（桌面：左文右图；手机：上图下文） -->
+        <div class="container fan-resolved-grid" id="fan-resolved-grid">
+          <div class="fan-copy-panel" id="fan-copy-panel">
+            <h2 class="fan-headline">从第一次练习，<br />到第一次亮相</h2>
+            <p class="fan-description">
+              从把杆练习和石膏写生开始，在排练与创作中打磨细节，最后把自己的作品带到舞台和展墙。
+            </p>
+            <ul class="fan-milestones">
+              <li class="fan-milestone-item">
+                <span class="fan-milestone-num">01</span>
+                <span class="fan-milestone-text"><strong>日常练习</strong>把杆正位与自然天光写生，稳扎稳打唤醒身体感知与艺术眼界</span>
+              </li>
+              <li class="fan-milestone-item">
+                <span class="fan-milestone-num">02</span>
+                <span class="fan-milestone-text"><strong>排练与创作</strong>小班导师手把手雕琢独舞身韵、油画色彩层次与水墨笔意</span>
+              </li>
+              <li class="fan-milestone-item">
+                <span class="fan-milestone-num">03</span>
+                <span class="fan-milestone-text"><strong>成果展示</strong>登上千人专业剧场年度公演，参展美术馆学员联展并装裱珍藏</span>
+              </li>
+            </ul>
+            <div class="fan-cta-group">
+              <a href="./booking.html" class="btn btn-primary btn-lg">预约体验课</a>
+              <a href="./showcase.html" class="btn btn-outline-dark btn-lg">浏览学员风采</a>
+            </div>
+          </div>
+
+          <!-- 主卡右侧/上方最终放大着陆定位槽 -->
+          <div class="fan-visual-slot" id="fan-visual-slot" aria-hidden="true"></div>
+        </div>
+
+        <!-- 扇形卡片舞台层（由 JS 渲染 4 张副卡 + 1 张贯穿全程的主卡） -->
+        <div class="fan-deck-layer" id="fan-deck-layer">
+          <div class="fan-deck-origin" id="fan-deck-origin"></div>
+        </div>
+
+        <div class="fan-scroll-hint" id="fan-scroll-hint">向下滚动 · 展开成长故事 ↓</div>
+      </div>
+
+      <!-- 开启系统「减少动态效果」时的无障碍静态图文卡片回退 -->
+      <div class="container fan-reduced-static" id="fan-reduced-static"></div>
+    </section>
+
+    <!-- 精选课程 + 交互式「艺术课程档案夹」 -->
+    <section id="courses" class="section section--surface home-courses">
+      <div class="container">
+        <!-- 借鉴视频 06:36/09:06：可交互点击展开的触感课程档案夹 -->
+        <div class="folder-shelf-wrap" aria-label="艺术课程档案夹">
+          <div class="folder-shelf-head">
+            <div>
+              <span class="folder-shelf-kicker">04 / THE CURRICULUM ARCHIVE · 课程档案夹</span>
+              <h2 class="folder-shelf-title">翻开讲舞堂的专业课程档案</h2>
+            </div>
+            <p class="folder-shelf-hint">悬停轻探实景 · 点击展开完整课程卡（支持空白处或 ESC 收起）</p>
+          </div>
+
+          <div class="folder-grid">
+            <button type="button" class="art-folder-trigger art-folder-trigger--dance" data-open-folder="dance">
+              <div class="folder-object" aria-hidden="true">
+                <div class="folder-tabs">
+                  <span class="folder-tab-tag folder-tab-tag--accent">中国舞</span>
+                  <span class="folder-tab-tag folder-tab-tag--gold">芭蕾</span>
+                  <span class="folder-tab-tag">现代舞</span>
+                </div>
+                <div class="folder-back"></div>
+                <div class="folder-peek-cards">
+                  <div class="folder-peek-card"><img src="./assets/images/dance-ballet.jpg" alt="" loading="lazy" /></div>
+                  <div class="folder-peek-card"><img src="./assets/images/dance-classical.jpg" alt="" loading="lazy" /></div>
+                  <div class="folder-peek-card"><img src="./assets/images/dance-contemporary.jpg" alt="" loading="lazy" /></div>
+                </div>
+                <div class="folder-front">
+                  <div class="folder-front-top">
+                    <span>ARCHIVE 01</span>
+                    <span>05 COURSES</span>
+                  </div>
+                  <div class="folder-front-label">舞蹈学院档案</div>
+                  <div class="folder-front-cta">点击打开查看 <span>↗</span></div>
+                </div>
+              </div>
+              <div>
+                <div class="folder-copy-meta">DANCE CONSERVATORY</div>
+                <h3 class="folder-copy-title">身韵、把杆与剧场编创</h3>
+                <p class="folder-copy-desc">收录中国古典舞、学院派芭蕾、现代舞编创、少儿美育启蒙及艺考剧目精修共 5 大课程方向。</p>
+                <span class="folder-copy-open">展开舞蹈档案夹 →</span>
+              </div>
+            </button>
+
+            <button type="button" class="art-folder-trigger art-folder-trigger--art" data-open-folder="art">
+              <div class="folder-object" aria-hidden="true">
+                <div class="folder-tabs">
+                  <span class="folder-tab-tag folder-tab-tag--accent">油画</span>
+                  <span class="folder-tab-tag folder-tab-tag--gold">素描</span>
+                  <span class="folder-tab-tag">水墨</span>
+                </div>
+                <div class="folder-back"></div>
+                <div class="folder-peek-cards">
+                  <div class="folder-peek-card"><img src="./assets/images/art-sketch.jpg" alt="" loading="lazy" /></div>
+                  <div class="folder-peek-card"><img src="./assets/images/art-oil.jpg" alt="" loading="lazy" /></div>
+                  <div class="folder-peek-card"><img src="./assets/images/art-ink.jpg" alt="" loading="lazy" /></div>
+                </div>
+                <div class="folder-front">
+                  <div class="folder-front-top">
+                    <span>ARCHIVE 02</span>
+                    <span>05 COURSES</span>
+                  </div>
+                  <div class="folder-front-label">美术画室档案</div>
+                  <div class="folder-front-cta">点击打开查看 <span>↗</span></div>
+                </div>
+              </div>
+              <div>
+                <div class="folder-copy-meta">FINE ARTS ATELIER</div>
+                <h3 class="folder-copy-title">写生造型、油彩与东方水墨</h3>
+                <p class="folder-copy-desc">涵盖学院派素描、厚涂油画工坊、当代水墨书画、少儿综合材料美育与升学作品集指导共 5 大方向。</p>
+                <span class="folder-copy-open">展开美术档案夹 →</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">精选课程一览</h2>
+            <p class="section-desc">从少儿启蒙到青少年进阶与成人研修，按年龄和学习阶段挑选课程。</p>
+          </div>
+          <div class="filter-bar" role="group" aria-label="精选课程类型">
+            <button type="button" class="filter-pill active" data-home-tab="all">全部</button>
+            <button type="button" class="filter-pill" data-home-tab="dance">舞蹈课程</button>
+            <button type="button" class="filter-pill" data-home-tab="art">美术课程</button>
+          </div>
+        </div>
+
+        <div id="home-featured-grid" class="course-grid" aria-live="polite"></div>
+
+        <div class="section-actions">
+          <a href="./dance.html" class="btn btn-outline-dark">查看全部舞蹈课程</a>
+          <a href="./art.html" class="btn btn-outline-dark">查看全部美术课程</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 校区与办学理念 -->
+    <section id="campus-philosophy" class="section section--warm">
+      <div class="container">
+        <div class="philosophy-grid">
+          <figure class="philosophy-media" data-webgl-ripple>
+            <img src="./assets/images/campus-space.jpg" alt="舞房与画室的空间示意" loading="lazy" />
+            <figcaption class="philosophy-badge">旗舰校区空间示意</figcaption>
+          </figure>
+          <div class="philosophy-copy">
+            <span class="philosophy-kicker">CAMPUS &amp; PHILOSOPHY · 美学空间与理念</span>
+            <h2 class="section-title">身体是流动的雕塑，<br />画布是凝固的舞蹈</h2>
+            <p class="section-desc">
+              在讲舞堂，我们相信动静相生的艺术力量。舞蹈教会身体感知韵律、空间与呼吸的控制；美术训练眼睛洞察光影、结构与色彩的秩序。
+            </p>
+            <p class="section-desc">
+              课程采用小班教学，由专业院校背景导师授课，并通过舞剧公演和学员联展呈现学习成果。
+            </p>
+            <div class="philosophy-metrics" aria-label="校区空间标准">
+              <div>
+                <strong>1200㎡</strong>
+                <span>独栋双院美学馆</span>
+              </div>
+              <div>
+                <strong>北向天光</strong>
+                <span>恒温静物与油画画室</span>
+              </div>
+              <div>
+                <strong>专业地胶</strong>
+                <span>剧场级弹性减震舞房</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 借鉴视频 07:45：SELECTED WORKS. 3D 景深横幅作品画廊 -->
+    <section id="selected-works" class="selected-works-section" data-webgl-silk="0.58" aria-labelledby="selected-works-heading">
+      <div class="container">
+        <div class="sw-top-grid">
+          <div class="sw-top-left">05 / SELECTED WORKS · 学员风采</div>
+          <h2 id="selected-works-heading" class="sw-top-title">SELECTED WORKS.</h2>
+          <div class="sw-top-right">
+            DANCE &amp; FINE ARTS · TWELVE WORKS<br />
+            DRAG OR CLICK · 左右拖动或点击切换
+          </div>
+        </div>
+
+        <div id="sw-filter-pills" class="sw-filter-pills" role="group" aria-label="按艺术门类筛选作品"></div>
+
+        <div id="selected-works-stage" class="sw-stage" role="region" aria-label="3D 景深学员作品横幅画廊"></div>
+
+        <div class="sw-bottom-bar">
+          <div>
+            <h3 id="sw-active-title" class="sw-active-title">《朱砂·破茧》年度剧场舞剧公演</h3>
+            <p id="sw-active-story" class="sw-active-story"></p>
+          </div>
+          <div class="sw-counter-wrap">
+            <div id="sw-big-counter" class="sw-big-counter">01<span>/ 12</span></div>
+            <div class="sw-progress-track" aria-hidden="true">
+              <div id="sw-progress-fill" class="sw-progress-fill" style="width: 8.33%;"></div>
+            </div>
+            <div class="sw-nav-actions">
+              <button type="button" class="hud-pill-toggle" id="sw-prev-btn" aria-label="上一件作品">←</button>
+              <button type="button" class="hud-pill-toggle" id="sw-next-btn" aria-label="下一件作品">→</button>
+              <button type="button" class="hud-pill-toggle" id="sw-pause-btn" aria-pressed="false">暂停互动</button>
+              <button type="button" class="btn btn-primary" id="sw-view-btn" style="padding: 6px 16px; font-size: 0.78rem;">查看详情</button>
+              <a href="./showcase.html" class="hud-pill-toggle" style="text-decoration: none;">进入 3D 环形展厅 →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 核心导师团队 -->
+    <section id="mentors" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">导师团队</h2>
+            <p class="section-desc">舞蹈与美术导师为每位学员建立成长档案。</p>
+          </div>
+        </div>
+
+        <div class="mentor-grid" data-mentor-list="all"></div>
+      </div>
+    </section>
+
+    <!-- 底部预约邀约 -->
+    <section class="cta-banner" data-webgl-silk="0.5">
+      <div class="container cta-banner-inner">
+        <div>
+          <h2 class="section-title">开启你的第一堂艺术体验课</h2>
+          <p class="section-desc">
+            体验小班教学，了解适合自己的课程方向。
+          </p>
+        </div>
+        <div class="cta-banner-actions">
+          <a href="./booking.html" class="btn btn-primary btn-lg">立即预约体验课</a>
+          <a href="tel:400-860-2026" class="btn btn-outline-light btn-lg">致电咨询 400-860-2026</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 作品详情灯箱弹窗（支持上一个 / 下一个案例切换与键盘方向键导航） -->
+  <div class="lightbox-backdrop" id="showcase-lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title">
+    <div class="lightbox-dialog">
+      <button type="button" class="lightbox-close" data-lightbox-close aria-label="关闭弹窗">×</button>
+      <div class="lightbox-media">
+        <img id="lb-img" alt="" />
+      </div>
+      <div class="lightbox-details">
+        <span id="lb-cat" class="showcase-cat"></span>
+        <h3 id="lb-title"></h3>
+        <p id="lb-author"></p>
+        <p id="lb-mentor"></p>
+        <p id="lb-story"></p>
+        <a href="./booking.html" class="btn btn-primary" style="align-self: flex-start;">预约同款课程体验</a>
+        <div class="lightbox-nav-bar">
+          <button type="button" class="lightbox-nav-btn" data-lightbox-prev>← 上一个案例</button>
+          <span class="lightbox-counter" id="lb-counter">01 / 12</span>
+          <button type="button" class="lightbox-nav-btn" data-lightbox-next>下一个案例 →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 课程档案夹点击展开后的背景虚化聚焦层 -->
+  <div class="folder-drawer-backdrop" id="folder-drawer-backdrop" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="folder-drawer-title">
+    <div class="folder-drawer-panel" id="folder-drawer-panel">
+      <div class="folder-drawer-top">
+        <div>
+          <span class="folder-shelf-kicker" id="folder-drawer-kicker">01 / DANCE CONSERVATORY ARCHIVE</span>
+          <h3 class="folder-shelf-title" id="folder-drawer-title">舞蹈学院 · 完整课程档案</h3>
+        </div>
+        <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+          <a href="./dance.html" class="btn btn-outline-light" id="folder-drawer-all-link" style="padding: 8px 16px; font-size: 0.8rem;">前往课程专页 →</a>
+          <button type="button" class="folder-drawer-close" id="folder-drawer-close" aria-label="收起档案夹">收起档案夹 ×</button>
+        </div>
+      </div>
+      <div class="folder-drawer-cards" id="folder-drawer-cards"></div>
+    </div>
+  </div>
+
+  <!-- 底部极简章节时间轴导览条（滚过首屏后浮出，一键跳转各艺术章节） -->
+  <aside class="chapter-dock" id="chapter-dock" aria-label="页面章节进度导览">
+    <div class="chapter-dock-progress" id="chapter-dock-progress"></div>
+    <div class="chapter-dock-inner">
+      <span class="chapter-dock-current" id="chapter-dock-current">01 / 首屏舞台</span>
+      <nav class="chapter-dock-links">
+        <a href="#hero-stage" class="chapter-dock-link active" data-chapter-target="hero-stage" data-chapter-label="01 / 首屏舞台">01 首屏</a>
+        <a href="#course-entries" class="chapter-dock-link" data-chapter-target="course-entries" data-chapter-label="02 / 课程双翼">02 双翼入口</a>
+        <a href="#story-fan-section" class="chapter-dock-link" data-chapter-target="story-fan-section" data-chapter-label="03 / 成长三部曲">03 成长故事</a>
+        <a href="#courses" class="chapter-dock-link" data-chapter-target="courses" data-chapter-label="04 / 课程档案夹">04 课程档案</a>
+        <a href="#selected-works" class="chapter-dock-link" data-chapter-target="selected-works" data-chapter-label="05 / SELECTED WORKS 作品画廊">05 作品画廊</a>
+        <a href="#mentors" class="chapter-dock-link" data-chapter-target="mentors" data-chapter-label="06 / 核心导师名录">06 导师团队</a>
+      </nav>
+    </div>
+  </aside>
+
+  <!-- 页脚 -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="./index.html" class="brand-logo">讲舞堂</a>
+          <p class="footer-brand-desc">
+            以剧场与美术馆标准打造当代艺术教育空间，让每一个热爱舞蹈与绘画的灵魂，都能拥有属于自己的代表作。
+          </p>
+        </div>
+        <div>
+          <h4 class="footer-col-title">课程与展厅</h4>
+          <ul class="footer-links">
+            <li><a href="./dance.html">舞蹈课程体系</a></li>
+            <li><a href="./art.html">美术课程体系</a></li>
+            <li><a href="./showcase.html">学员风采与画展</a></li>
+            <li><a href="./booking.html">在线预约体验课</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">特色专业</h4>
+          <ul class="footer-links">
+            <li><a href="./dance.html">中国舞与古典身韵</a></li>
+            <li><a href="./dance.html">学院派芭蕾与现代舞</a></li>
+            <li><a href="./art.html">古典素描与油画研习</a></li>
+            <li><a href="./art.html">当代水墨与少儿美育</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">校区联系</h4>
+          <ul class="footer-links">
+            <li>咨询热线：400-860-2026</li>
+            <li>开放时间：周二至周日 09:30 - 21:00</li>
+            <li>旗舰校区：艺术创意产业园 A区 3号独栋美学馆</li>
+            <li>分校地址：南山文化艺术中心东翼 2F-3F</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 讲舞堂艺术培训中心 (JIANG WU TANG) 版权所有</span>
+        <span>少儿美育 · 成人形体与绘画 · 艺术升学指导</span>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="./js/vendor/gsap.min.js"></script>
+  <script defer src="./js/vendor/ScrollTrigger.min.js"></script>
+  <script defer src="./js/vendor/lenis.min.js"></script>
+  <script defer src="./js/site-data.js"></script>
+  <script defer src="./js/main.js"></script>
+  <script defer src="./js/motion-effects.js"></script>
+  <script defer src="./js/vibe-interactions.js"></script>
+  <script defer src="./js/webgl-silk.js"></script>
+  <script defer src="./js/webgl-ripple.js"></script>
+  <script defer src="./js/fx-2026.js"></script>
+</body>
+</html>

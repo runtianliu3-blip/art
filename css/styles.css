@@ -1,0 +1,1486 @@
+/* ==========================================================================
+   讲舞堂 (JIANG WU TANG) — 东方剧场与当代美术馆级官网基础样式 (styles.css)
+   升级核心：全幅展廊导航 · 衬线画册排版 · 宣纸/深漆材质 · 去盒子化发丝线秩序
+   ========================================================================== */
+
+:root {
+  /* 核心材质色彩系统（低饱和东方矿物色，柔和大气不刺眼） */
+  --bg-obsidian: #0C0A09;
+  --bg-obsidian-elevated: #151210;
+  --bg-obsidian-card: #1A1614;
+  --bg-ivory: #F6F2EA;          /* 温润宣纸米白 */
+  --bg-ivory-warm: #EDE6DA;     /* 展厅暖石膏灰白 */
+  --bg-surface: #FBF9F5;        /* 柔和画纸白 */
+
+  /* 品牌克制点缀色：矿物朱砂红 & 哑光青铜金 */
+  --accent-vermilion: #B5381C;
+  --accent-vermilion-hover: #CC4323;
+  --accent-vermilion-soft: rgba(181, 56, 28, 0.08);
+  --accent-bronze: #C2A274;
+  --accent-bronze-muted: rgba(194, 162, 116, 0.62);
+
+  /* 文字层级（炭墨色替代死黑） */
+  --text-on-dark: #F4EFE8;
+  --text-on-dark-muted: rgba(244, 239, 232, 0.68);
+  --text-on-dark-subtle: rgba(244, 239, 232, 0.42);
+  --text-primary: #1A1715;
+  --text-secondary: #534C45;
+  --text-muted: #847B71;
+
+  /* 建筑发丝分割线（同时兼容全部子样式表变量名） */
+  --border-dark: rgba(244, 239, 232, 0.13);
+  --border-dark-strong: rgba(244, 239, 232, 0.25);
+  --border-light: rgba(26, 23, 21, 0.1);
+  --border-light-strong: rgba(26, 23, 21, 0.19);
+
+  /* 画册级克制锐角（告别大圆角与浮夸投影） */
+  --radius-xs: 2px;
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-lg: 5px;
+
+  --shadow-subtle: 0 12px 32px rgba(18, 14, 10, 0.06);
+  --shadow-stage: 0 28px 64px rgba(0, 0, 0, 0.52);
+
+  /* 画册级双字体排版系统 */
+  --font-serif: "Cormorant Garamond", "Noto Serif SC", "Songti SC", "STSong", "Noto Serif CJK SC", Georgia, serif;
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* 宽屏建筑统一垂直网格（导航、首屏与正文中轴垂直对齐） */
+  --container-max: 1560px;
+  --header-max: 1560px;
+  --gutter: clamp(24px, 4.4vw, 72px);
+  --header-height: 82px;
+
+  /* 高级画廊缓动曲线 */
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: 0.28s var(--ease-editorial);
+  --transition-slow: 0.85s var(--ease-editorial);
+}
+
+/* 基础重置 */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  background-color: var(--bg-ivory);
+  color: var(--text-primary);
+  line-height: 1.8;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--transition-fast), border-color var(--transition-fast), opacity var(--transition-fast);
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+/* ==========================================================================
+   顶部导航栏 — 全幅宽屏开阔格局 · 朱砂印记衬线字标 · 克制利落预约按钮
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  height: var(--header-height);
+  background-color: rgba(12, 10, 9, 0.93);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-dark);
+}
+
+/* 打破 1280px 束缚，在大屏下呈现顶级美术馆/剧场的全宽建筑气场 */
+.site-header .container,
+.header-inner {
+  max-width: var(--header-max);
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  color: var(--text-on-dark);
+  font-family: var(--font-serif);
+  font-size: 1.62rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1;
+}
+
+/* 东方印章朱砂微菱形点缀 */
+.brand-logo::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background-color: var(--accent-vermilion);
+  flex-shrink: 0;
+  transform: rotate(45deg);
+}
+
+.brand-logo-sub {
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  color: var(--accent-bronze-muted);
+  padding-left: 14px;
+  border-left: 1px solid rgba(244, 239, 232, 0.16);
+  text-transform: uppercase;
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .brand-logo-sub {
+    display: inline-block;
+  }
+}
+
+.nav-wrap {
+  display: flex;
+  align-items: center;
+  gap: clamp(26px, 3.2vw, 48px);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(24px, 2.8vw, 42px);
+}
+
+.nav-link {
+  position: relative;
+  color: rgba(244, 239, 232, 0.74);
+  font-size: 0.9rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  padding: 8px 0;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background-color: var(--accent-bronze);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.36s var(--ease-editorial);
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: #FAF6F0;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.nav-link.active::after {
+  background-color: var(--accent-vermilion);
+}
+
+/* 移动端极简双线菜单按钮 */
+.mobile-menu-toggle {
+  display: none;
+  position: relative;
+  background: transparent;
+  border: 1px solid var(--border-dark-strong);
+  color: var(--text-on-dark);
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+}
+
+.mobile-menu-toggle::before,
+.mobile-menu-toggle::after {
+  content: "";
+  position: absolute;
+  left: 11px;
+  right: 11px;
+  height: 1.5px;
+  background: var(--text-on-dark);
+  transition: transform var(--transition-fast), top var(--transition-fast);
+}
+
+.mobile-menu-toggle::before {
+  top: 16px;
+}
+
+.mobile-menu-toggle::after {
+  top: 24px;
+}
+
+.mobile-menu-toggle[aria-expanded="true"]::before {
+  top: 20px;
+  transform: rotate(45deg);
+}
+
+.mobile-menu-toggle[aria-expanded="true"]::after {
+  top: 20px;
+  transform: rotate(-45deg);
+}
+
+/* ==========================================================================
+   建筑级极简按钮体系（彻底去橙色外发光、去笨重肥厚，利落微锐角）
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 24px;
+  border-radius: var(--radius-xs);
+  font-weight: 500;
+  font-size: 0.88rem;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+/* 顶部导航栏按钮：修长、克制、零外发光，与文字菜单重量感完全平衡 */
+.site-header .btn-primary {
+  padding: 8px 20px;
+  font-size: 0.84rem;
+  letter-spacing: 0.14em;
+  box-shadow: none;
+}
+
+.btn-primary {
+  background-color: var(--accent-vermilion);
+  border-color: var(--accent-vermilion);
+  color: #FAF6F0;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-vermilion-hover);
+  border-color: var(--accent-vermilion-hover);
+  transform: translateY(-1px);
+}
+
+.btn-lg {
+  padding: 13px 34px;
+  font-size: 0.92rem;
+  letter-spacing: 0.14em;
+}
+
+.btn-outline-dark {
+  background-color: transparent;
+  color: var(--text-primary);
+  border-color: var(--border-light-strong);
+}
+
+.btn-outline-dark:hover {
+  border-color: var(--text-primary);
+  background-color: var(--text-primary);
+  color: var(--bg-ivory);
+}
+
+.btn-outline-light {
+  background-color: transparent;
+  color: var(--text-on-dark);
+  border-color: var(--border-dark-strong);
+}
+
+.btn-outline-light:hover {
+  border-color: #FAF6F0;
+  background-color: rgba(244, 239, 232, 0.08);
+  color: #FFFFFF;
+}
+
+.btn-editorial-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.88rem;
+  letter-spacing: 0.12em;
+  color: rgba(244, 239, 232, 0.84);
+  padding: 10px 2px;
+  border-bottom: 1px solid rgba(244, 239, 232, 0.3);
+}
+
+.btn-editorial-link:hover {
+  color: #FFFFFF;
+  border-bottom-color: var(--accent-bronze);
+  gap: 16px;
+}
+
+/* ==========================================================================
+   首页 Hero 巨幕 — 宽屏剧场视野、雕塑感衬线大字、东方竖排题记
+   ========================================================================== */
+.hero-section {
+  position: relative;
+  background-color: var(--bg-obsidian);
+  min-height: 540px;
+  height: clamp(540px, 65vh, 690px);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero-bg-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.hero-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 74% center;
+  transform: scale(1.015);
+  transition: transform 9s var(--ease-editorial);
+}
+
+.hero-section:hover .hero-bg-img {
+  transform: scale(1.05);
+}
+
+/* 左侧戏剧舞台渐暗遮罩 */
+.hero-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(
+    90deg,
+    rgba(12, 10, 9, 0.96) 0%,
+    rgba(12, 10, 9, 0.82) 32%,
+    rgba(12, 10, 9, 0.28) 58%,
+    rgba(12, 10, 9, 0.04) 100%
+  );
+  pointer-events: none;
+}
+
+.hero-section::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(194, 162, 116, 0.34), transparent);
+  z-index: 4;
+}
+
+.hero-section > .container {
+  position: relative;
+  z-index: 3;
+  max-width: var(--header-max);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hero-content {
+  max-width: 600px;
+  padding: 40px 0;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  color: var(--accent-bronze);
+  margin-bottom: 22px;
+  text-transform: uppercase;
+}
+
+.hero-eyebrow::before {
+  content: "";
+  width: 32px;
+  height: 1px;
+  background-color: var(--accent-bronze);
+}
+
+.hero-title {
+  font-family: var(--font-serif);
+  color: #FAF6F0;
+  font-size: clamp(2.9rem, 5vw, 4.65rem);
+  font-weight: 500;
+  line-height: 1.18;
+  letter-spacing: 0.08em;
+  margin-bottom: 20px;
+}
+
+.hero-subtitle {
+  color: rgba(244, 239, 232, 0.76);
+  font-size: clamp(1rem, 1.35vw, 1.16rem);
+  font-weight: 300;
+  letter-spacing: 0.22em;
+  margin-bottom: 40px;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 28px;
+}
+
+.hero-vertical-seal {
+  display: none;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-family: var(--font-serif);
+  font-size: 0.82rem;
+  letter-spacing: 0.45em;
+  color: rgba(244, 239, 232, 0.42);
+  padding: 16px 14px 16px 0;
+  border-right: 1px solid rgba(194, 162, 116, 0.28);
+}
+
+@media (min-width: 1200px) {
+  .hero-vertical-seal {
+    display: block;
+  }
+}
+
+/* ==========================================================================
+   首页双核心课程入口大卡（完整支持 .portal-card-media / .portal-card-content / .portal-card-arrow）
+   ========================================================================== */
+.dual-portal-section {
+  padding: 40px 0 clamp(56px, 6vw, 84px);
+  background-color: var(--bg-ivory);
+}
+
+.dual-portal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(20px, 2.4vw, 32px);
+}
+
+.portal-card {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  aspect-ratio: 16 / 9.2;
+  display: block;
+  background-color: #1A1715;
+  border: 1px solid var(--border-light);
+  isolation: isolate;
+}
+
+.portal-card-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.portal-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.1s var(--ease-editorial);
+}
+
+.portal-card:hover .portal-card-media img {
+  transform: scale(1.045);
+}
+
+/* 柔和暖光渐变，让左上角衬线大字清晰舒展，不破坏人物与画室主体 */
+.portal-card--dance::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(
+    ellipse 58% 66% at 14% 22%,
+    rgba(246, 242, 234, 0.94) 0%,
+    rgba(235, 227, 215, 0.56) 44%,
+    rgba(16, 13, 11, 0.18) 82%
+  );
+  pointer-events: none;
+}
+
+.portal-card--art::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(
+    ellipse 56% 64% at 16% 22%,
+    rgba(250, 247, 241, 0.92) 0%,
+    rgba(246, 242, 234, 0.45) 45%,
+    rgba(20, 17, 14, 0.1) 85%
+  );
+  pointer-events: none;
+}
+
+.portal-card-content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  padding: clamp(26px, 3vw, 42px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.portal-card-en {
+  display: block;
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(26, 23, 21, 0.5);
+  margin-bottom: 6px;
+}
+
+.portal-card-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.85rem, 2.7vw, 2.5rem);
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: 0.1em;
+  line-height: 1.18;
+}
+
+.portal-card-footer {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 0.82rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  color: rgba(26, 23, 21, 0.68);
+}
+
+.portal-card-arrow {
+  align-self: flex-start;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(12, 10, 9, 0.72);
+  backdrop-filter: blur(8px);
+  color: #FAF6F0;
+  border: 1px solid rgba(250, 246, 240, 0.22);
+  transition: transform var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.portal-card-arrow svg {
+  width: 18px;
+  height: 18px;
+}
+
+.portal-card:hover .portal-card-arrow {
+  background: var(--accent-vermilion);
+  border-color: var(--accent-vermilion);
+  transform: translateX(6px);
+}
+
+/* ==========================================================================
+   通用板块宏阔留白与衬线标题系统
+   ========================================================================== */
+.section {
+  padding: clamp(78px, 8vw, 124px) 0;
+}
+
+.section--warm {
+  background-color: var(--bg-ivory-warm);
+  border-top: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.section--dark {
+  background-color: var(--bg-obsidian);
+  color: var(--text-on-dark);
+}
+
+.section--surface {
+  background-color: var(--bg-surface);
+}
+
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  margin-bottom: clamp(40px, 4.5vw, 60px);
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border-light);
+  flex-wrap: wrap;
+}
+
+.section--dark .section-header {
+  border-bottom-color: var(--border-dark);
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 3.1vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.24;
+  letter-spacing: 0.06em;
+}
+
+.section-desc {
+  margin-top: 12px;
+  max-width: 580px;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.85;
+}
+
+.section--dark .section-desc {
+  color: var(--text-on-dark-muted);
+}
+
+.section-actions {
+  margin-top: clamp(40px, 4.5vw, 56px);
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   筛选标签条（去圆角胶囊框，改为画册极简底线切换）
+   ========================================================================== */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.section-header .filter-bar {
+  margin-bottom: 0;
+}
+
+.filter-pill {
+  position: relative;
+  padding: 8px 0;
+  border: none;
+  border-bottom: 1.5px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.filter-pill:hover {
+  color: var(--text-primary);
+}
+
+.filter-pill.active {
+  color: var(--text-primary);
+  border-bottom-color: var(--accent-vermilion);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   首页与通用课程展卡（去白盒大圆角投影，画册图录式排布）
+   ========================================================================== */
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(32px, 3.4vw, 48px) clamp(24px, 2.5vw, 36px);
+}
+
+.course-card {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border-light);
+  padding-bottom: 26px;
+  display: flex;
+  flex-direction: column;
+  transition: border-color var(--transition-fast);
+}
+
+.course-card:hover {
+  border-bottom-color: var(--accent-vermilion);
+}
+
+.course-card-thumb {
+  position: relative;
+  aspect-ratio: 16 / 10.5;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background-color: #1A1715;
+  margin-bottom: 20px;
+}
+
+.course-card-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.95s var(--ease-editorial);
+}
+
+.course-card:hover .course-card-thumb img {
+  transform: scale(1.045);
+}
+
+.course-tag-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.course-badge {
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.course-badge--accent {
+  color: var(--accent-vermilion);
+  font-weight: 600;
+}
+
+.course-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.course-meta {
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.course-card-title {
+  font-family: var(--font-serif);
+  font-size: 1.38rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+  line-height: 1.32;
+}
+
+.course-card-desc {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.82;
+  margin-bottom: 18px;
+}
+
+.course-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-bottom: 20px;
+}
+
+.course-highlight-chip {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.course-highlight-chip::before {
+  content: "·";
+  margin-right: 6px;
+  color: var(--accent-bronze);
+  font-weight: 700;
+}
+
+.course-card-footer {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-light);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.course-schedule-info {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.course-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.86rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--text-primary);
+}
+
+.course-link-btn:hover {
+  color: var(--accent-vermilion);
+  gap: 14px;
+}
+
+/* ==========================================================================
+   品牌美学空间与办学理念
+   ========================================================================== */
+.philosophy-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(36px, 5vw, 80px);
+  align-items: center;
+}
+
+.philosophy-media {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+}
+
+.philosophy-media img {
+  width: 100%;
+  aspect-ratio: 16 / 10.5;
+  object-fit: cover;
+  transition: transform 1s var(--ease-editorial);
+}
+
+.philosophy-media:hover img {
+  transform: scale(1.03);
+}
+
+.philosophy-badge {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(180deg, rgba(12, 10, 9, 0) 0%, rgba(12, 10, 9, 0.78) 100%);
+  color: rgba(244, 239, 232, 0.9);
+  padding: 28px 24px 18px;
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+}
+
+.philosophy-copy .section-desc + .section-desc {
+  margin-top: 16px;
+}
+
+/* ==========================================================================
+   学员风采作品图录（支持 .showcase-thumb + .showcase-caption 干净无遮挡展签结构）
+   ========================================================================== */
+.showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(24px, 2.8vw, 38px) clamp(20px, 2.2vw, 30px);
+}
+
+.showcase-item {
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  background: transparent;
+}
+
+.showcase-item--wide {
+  grid-column: span 2;
+}
+
+.showcase-thumb {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: #141110;
+  margin-bottom: 16px;
+}
+
+.showcase-item--wide .showcase-thumb {
+  aspect-ratio: 16 / 9;
+}
+
+.showcase-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.95s var(--ease-editorial);
+}
+
+.showcase-item:hover .showcase-thumb img {
+  transform: scale(1.045);
+}
+
+.showcase-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-light);
+  transition: border-color var(--transition-fast);
+}
+
+.showcase-item:hover .showcase-caption {
+  border-bottom-color: var(--accent-vermilion);
+}
+
+.section--dark .showcase-caption {
+  border-bottom-color: var(--border-dark);
+}
+
+.section--dark .showcase-item:hover .showcase-caption {
+  border-bottom-color: var(--accent-bronze);
+}
+
+.showcase-cat {
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  color: var(--accent-vermilion);
+}
+
+.section--dark .showcase-cat {
+  color: var(--accent-bronze);
+}
+
+.showcase-title {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--text-primary);
+  line-height: 1.35;
+}
+
+.section--dark .showcase-title {
+  color: #FAF6F0;
+}
+
+.showcase-author {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.section--dark .showcase-author {
+  color: var(--text-on-dark-muted);
+}
+
+/* ==========================================================================
+   名师团队 — 画册策展人名录式排布
+   ========================================================================== */
+.mentor-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(32px, 4vw, 56px);
+}
+
+.mentor-card {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 28px;
+  border-top: 1px solid var(--border-light-strong);
+  padding-top: 28px;
+  align-items: start;
+}
+
+.mentor-photo {
+  aspect-ratio: 3 / 3.8;
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+  background: #1A1715;
+}
+
+.mentor-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s var(--ease-editorial);
+}
+
+.mentor-card:hover .mentor-photo img {
+  transform: scale(1.04);
+}
+
+.mentor-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.mentor-role {
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: var(--accent-vermilion);
+  margin-bottom: 8px;
+}
+
+.mentor-name {
+  font-family: var(--font-serif);
+  font-size: 1.58rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  margin-bottom: 8px;
+}
+
+.mentor-Alma {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.mentor-bio {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.85;
+}
+
+/* ==========================================================================
+   进阶四步曲与 FAQ 基础样式
+   ========================================================================== */
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(20px, 2.5vw, 36px);
+}
+
+.step-index {
+  font-family: var(--font-serif);
+  font-size: 2.15rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.step-title {
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  margin-bottom: 10px;
+}
+
+.step-desc {
+  font-size: 0.88rem;
+  line-height: 1.82;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border-light-strong);
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--border-light-strong);
+}
+
+.faq-question {
+  width: 100%;
+  padding: 22px 2px;
+  background: none;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 1.08rem;
+  letter-spacing: 0.04em;
+  color: var(--text-primary);
+  cursor: pointer;
+  text-align: left;
+}
+
+.faq-answer {
+  padding: 0 2px 24px;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  line-height: 1.9;
+  display: none;
+}
+
+.faq-item.open .faq-answer {
+  display: block;
+}
+
+/* ==========================================================================
+   作品详情高清灯箱弹窗
+   ========================================================================== */
+.lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(8, 7, 6, 0.92);
+  backdrop-filter: blur(18px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+}
+
+.lightbox-backdrop.open {
+  display: flex;
+}
+
+.lightbox-dialog {
+  background: var(--bg-obsidian-elevated);
+  border: 1px solid var(--border-dark-strong);
+  border-radius: var(--radius-sm);
+  max-width: 1040px;
+  width: 100%;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  color: var(--text-on-dark);
+  box-shadow: var(--shadow-stage);
+  position: relative;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-dark-strong);
+  background: rgba(12, 10, 9, 0.78);
+  color: #FAF6F0;
+  font-size: 1.25rem;
+  cursor: pointer;
+  z-index: 5;
+}
+
+.lightbox-close:hover {
+  border-color: var(--accent-vermilion);
+}
+
+.lightbox-media {
+  background: #080706;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 380px;
+}
+
+.lightbox-media img {
+  width: 100%;
+  height: 100%;
+  max-height: 76vh;
+  object-fit: cover;
+}
+
+.lightbox-details {
+  padding: 40px 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.lightbox-details .showcase-cat {
+  color: var(--accent-bronze);
+  margin-bottom: 8px;
+}
+
+.lightbox-details h3 {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: #FAF6F0;
+  margin-bottom: 12px;
+}
+
+.lightbox-details p {
+  font-size: 0.9rem;
+  color: var(--text-on-dark-muted);
+  line-height: 1.82;
+  margin-bottom: 14px;
+}
+
+.lightbox-details .btn {
+  margin-top: 12px;
+}
+
+/* ==========================================================================
+   预约表单基础控件（供 booking.html 与 inside.css 协同）
+   ========================================================================== */
+.form-label {
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+}
+
+.form-label span {
+  color: var(--accent-vermilion);
+}
+
+.form-control {
+  padding: 12px 14px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-light-strong);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--accent-vermilion);
+  background-color: #FFFFFF;
+}
+
+.type-option {
+  position: relative;
+}
+
+.type-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.type-option label {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-light-strong);
+  background: var(--bg-surface);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.type-option input:checked + label {
+  border-color: var(--accent-vermilion);
+  background: var(--accent-vermilion-soft);
+  color: var(--accent-vermilion);
+}
+
+.booking-success {
+  display: none;
+  text-align: center;
+  padding: 36px 20px;
+}
+
+.booking-success.visible {
+  display: block;
+}
+
+.success-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: 1px solid var(--accent-vermilion);
+  color: var(--accent-vermilion);
+  font-size: 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+/* ==========================================================================
+   底部邀约横幅与页脚
+   ========================================================================== */
+.cta-banner {
+  background: radial-gradient(ellipse 75% 100% at 86% 50%, #241914 0%, #0D0B0A 72%);
+  border-top: 1px solid var(--border-dark);
+  padding: clamp(72px, 7.5vw, 108px) 0;
+  color: var(--text-on-dark);
+}
+
+.cta-banner .section-title {
+  color: #FAF6F0;
+}
+
+.cta-banner .section-desc {
+  color: var(--text-on-dark-muted);
+}
+
+.cta-banner-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 36px;
+  flex-wrap: wrap;
+}
+
+.cta-banner-actions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.site-footer {
+  background-color: #080706;
+  color: var(--text-on-dark-muted);
+  padding: clamp(64px, 7vw, 88px) 0 38px;
+  border-top: 1px solid var(--border-dark);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr 1fr 1.25fr;
+  gap: 48px;
+  padding-bottom: 52px;
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.footer-brand-desc {
+  margin-top: 20px;
+  font-size: 0.88rem;
+  max-width: 340px;
+  line-height: 1.9;
+}
+
+.footer-col-title {
+  color: #FAF6F0;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 500;
+  margin-bottom: 20px;
+  letter-spacing: 0.12em;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 0.86rem;
+  letter-spacing: 0.04em;
+}
+
+.footer-links a:hover {
+  color: #FFFFFF;
+}
+
+.footer-bottom {
+  padding-top: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: var(--text-on-dark-subtle);
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ==========================================================================
+   全局平板与移动端适配
+   ========================================================================== */
+@media (max-width: 1080px) {
+  .course-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .steps-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .philosophy-grid,
+  .mentor-grid {
+    grid-template-columns: 1fr;
+  }
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .mobile-menu-toggle {
+    display: inline-flex;
+  }
+  .nav-wrap {
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    background: rgba(12, 10, 9, 0.98);
+    border-bottom: 1px solid var(--border-dark);
+    flex-direction: column;
+    align-items: stretch;
+    padding: 26px var(--gutter);
+    gap: 20px;
+    transform: translateY(-120%);
+    opacity: 0;
+    pointer-events: none;
+    transition: all var(--transition-fast);
+  }
+  .nav-wrap.open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .nav-links {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .hero-section::before {
+    background: linear-gradient(
+      180deg,
+      rgba(12, 10, 9, 0.72) 0%,
+      rgba(12, 10, 9, 0.88) 100%
+    );
+  }
+  .dual-portal-grid,
+  .course-grid,
+  .showcase-grid,
+  .steps-grid,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+  .showcase-item--wide {
+    grid-column: span 1;
+  }
+  .mentor-card,
+  .lightbox-dialog {
+    grid-template-columns: 1fr;
+  }
+}

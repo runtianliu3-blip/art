@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>学员风采 — 讲舞堂 | 3D环形作品画廊·年度舞剧公演·学员艺术联展</title>
+  <meta name="description" content="转动讲舞堂 3D 环形画廊，沉浸浏览学员舞台公演剧照、架上绘画原作与年度美术馆联展纪实，见证每一份热爱成长为真正的艺术作品。" />
+  <link rel="stylesheet" href="./css/styles.css" />
+  <link rel="stylesheet" href="./css/motion.css" />
+  <link rel="stylesheet" href="./css/inside.css" />
+  <link rel="stylesheet" href="./css/vibe-interactions.css" />
+  <link rel="stylesheet" href="./css/fx-2026.css" />
+  <link rel="stylesheet" href="./css/flagship-2026.css" />
+  <link rel="stylesheet" href="./css/typography-2026.css" />
+</head>
+<body class="inside-page showcase-page">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand-logo">
+        <span>讲舞堂</span>
+        <span class="brand-logo-sub">Dance &amp; Fine Arts</span>
+      </a>
+
+      <button class="mobile-menu-toggle" type="button" data-mobile-toggle aria-label="展开导航菜单" aria-expanded="false" aria-controls="main-nav-links"></button>
+
+      <nav class="nav-wrap" data-nav-wrap aria-label="主导航">
+        <ul class="nav-links" id="main-nav-links">
+          <li><a href="./dance.html" class="nav-link">舞蹈课程</a></li>
+          <li><a href="./art.html" class="nav-link">美术课程</a></li>
+          <li><a href="./showcase.html" class="nav-link active" aria-current="page">学员风采</a></li>
+        </ul>
+        <a href="./booking.html" class="btn btn-primary">预约体验课</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero inside-masthead" aria-labelledby="showcase-heading">
+      <div class="container page-hero-shell">
+        <div class="page-hero-copy">
+          <nav class="breadcrumb" aria-label="当前位置">
+            <a href="./index.html">首页</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">学员风采</span>
+          </nav>
+          <h1 id="showcase-heading" class="page-hero-title">每一份热爱，<br />皆成回响</h1>
+          <p class="page-hero-lead">从舞台公演到画室联展，记录每一次成长。</p>
+          <a class="inside-text-link" href="#showcase-works">浏览全部作品 <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="page-hero-media showcase-hero-media" data-webgl-ripple>
+          <img src="./assets/images/showcase-exhibition.jpg" alt="展厅里观看画作的人们" width="1376" height="768" fetchpriority="high" />
+        </div>
+      </div>
+    </section>
+
+    <section id="ring-gallery-section" class="ring-hero-section" data-webgl-silk="0.62" aria-labelledby="ring-gallery-heading">
+      <div class="container ring-header-top">
+        <h2 id="ring-gallery-heading" class="ring-hero-title">3D 环形画廊</h2>
+        <p class="ring-hero-sub ring-motion-hint">左右拖动浏览 · 点击查看作品</p>
+        <p class="ring-hero-sub ring-reduced-hint">选择作品查看详情</p>
+      </div>
+
+      <div class="ring-viewport" id="ring-viewport" role="region" aria-label="3D 旋转作品环">
+        <div class="ring-scene" id="ring-scene"></div>
+      </div>
+
+      <div class="ring-hud-bar" id="ring-hud-bar">
+        <div class="ring-active-info" aria-live="polite">
+          <span class="ring-active-cat" id="ring-active-cat">舞台掠影 · 舞蹈剧场</span>
+          <strong class="ring-active-title" id="ring-active-title">《朱砂·破茧》年度剧场舞剧公演</strong>
+          <span class="ring-active-author" id="ring-active-author">古典舞与现代舞高阶研修班</span>
+        </div>
+        <div class="ring-controls" role="group" aria-label="画廊控制">
+          <button type="button" class="ring-ctrl-btn" id="ring-prev-btn" aria-label="旋转到上一幅作品">← 上一幅</button>
+          <button type="button" class="ring-ctrl-btn" id="ring-toggle-btn" aria-pressed="false">暂停旋转</button>
+          <button type="button" class="ring-ctrl-btn" id="ring-next-btn" aria-label="旋转到下一幅作品">下一幅 →</button>
+          <button type="button" class="ring-ctrl-btn" id="ring-replay-btn" title="重新播放从中央散开动效">重播散开</button>
+          <button type="button" class="ring-ctrl-btn ring-ctrl-btn--open" id="ring-open-btn">查看详情</button>
+        </div>
+      </div>
+
+      <div class="container ring-reduced-strip" id="ring-reduced-strip"></div>
+    </section>
+
+    <section id="showcase-works" class="section showcase-works" aria-labelledby="showcase-works-heading">
+      <div class="container">
+        <div class="section-header showcase-works-header">
+          <h2 id="showcase-works-heading" class="section-title">全部学员作品</h2>
+          <div class="filter-bar" role="group" aria-label="按类别筛选学员作品">
+            <button type="button" class="filter-pill active" data-showcase-filter="all" aria-pressed="true">全部作品</button>
+            <button type="button" class="filter-pill" data-showcase-filter="dance" aria-pressed="false">舞蹈剧照</button>
+            <button type="button" class="filter-pill" data-showcase-filter="art" aria-pressed="false">美术作品</button>
+            <button type="button" class="filter-pill" data-showcase-filter="exhibition" aria-pressed="false">年度公演与联展</button>
+          </div>
+        </div>
+        <div id="full-showcase-grid" class="showcase-grid"></div>
+      </div>
+    </section>
+
+    <!-- 学员与家长口碑故事 -->
+    <section class="section section--warm showcase-stories" aria-labelledby="showcase-stories-heading">
+      <div class="container">
+        <div class="showcase-stories-head">
+          <div>
+            <span class="stories-kicker">VOICES &amp; STORIES · 真实成长见证</span>
+            <h2 id="showcase-stories-heading" class="section-title">来自学员与家长的声音</h2>
+          </div>
+          <div class="stories-proof-bar" aria-label="教学口碑概览">
+            <div class="stories-proof-item">
+              <strong class="showcase-story-num">6–8人</strong>
+              <span>小班精雕课堂</span>
+            </div>
+            <div class="stories-proof-item">
+              <strong class="showcase-story-num">100%</strong>
+              <span>年度舞台与展墙登台</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="showcase-story-grid">
+          <figure class="showcase-story">
+            <div class="showcase-story-top">
+              <span class="showcase-story-topic">少儿中国舞与创意美育</span>
+              <span class="showcase-story-num" aria-hidden="true">01</span>
+            </div>
+            <span class="showcase-quote-mark" aria-hidden="true">“</span>
+            <blockquote>
+              女儿在讲舞堂学了两年半，最打动我的是老师从不强迫孩子死板压腿或照抄简笔画。去年年底看到她在剧场自信谢幕、画作挂进年度联展时，那种发自内心的光芒是最珍贵的礼物。
+            </blockquote>
+            <figcaption>
+              <span class="story-seal" aria-hidden="true">知</span>
+              <div class="story-author-meta">
+                <strong>知遥妈妈</strong>
+                <span>8岁双科学员家长 · 学习 2.5 年</span>
+              </div>
+              <span class="story-milestone-tag">剧场谢幕</span>
+            </figcaption>
+          </figure>
+
+          <figure class="showcase-story">
+            <div class="showcase-story-top">
+              <span class="showcase-story-topic">成人油画与现代舞</span>
+              <span class="showcase-story-num" aria-hidden="true">02</span>
+            </div>
+            <span class="showcase-quote-mark" aria-hidden="true">“</span>
+            <blockquote>
+              作为互联网从业者，周末下午泡在讲舞堂的天光画室画三个小时油画、晚上上一节现代舞，是我一周最治愈的充电时刻。零基础入学至今已经攒下六幅装裱好的油画了！
+            </blockquote>
+            <figcaption>
+              <span class="story-seal" aria-hidden="true">苏</span>
+              <div class="story-author-meta">
+                <strong>苏婉清</strong>
+                <span>成人双科在读 · 入学 11 个月</span>
+              </div>
+              <span class="story-milestone-tag">6幅原作</span>
+            </figcaption>
+          </figure>
+
+          <figure class="showcase-story">
+            <div class="showcase-story-top">
+              <span class="showcase-story-topic">艺术升学作品集</span>
+              <span class="showcase-story-num" aria-hidden="true">03</span>
+            </div>
+            <span class="showcase-quote-mark" aria-hidden="true">“</span>
+            <blockquote>
+              陈墨白老师帮我彻底跳出了千篇一律的应试套路，带着我把东方水墨肌理与当代空间装置结合，最终顺利拿到了理想艺术院校的录取通知书。
+            </blockquote>
+            <figcaption>
+              <span class="story-seal" aria-hidden="true">韩</span>
+              <div class="story-author-meta">
+                <strong>韩牧野</strong>
+                <span>2026届艺术升学班 · 作品集学员</span>
+              </div>
+              <span class="story-milestone-tag">名校录取</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 底部邀约 -->
+    <section class="cta-banner" data-webgl-silk="0.52">
+      <div class="container cta-banner-inner">
+        <div>
+          <h2 class="section-title">下一个登上舞台与展墙的人，就是你</h2>
+          <p class="section-desc">
+            无论 4 岁还是 40 岁，只要心怀热爱，随时都是开始艺术创作的最好时机。
+          </p>
+        </div>
+        <a href="./booking.html" class="btn btn-primary btn-lg">预约体验课</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- 作品详情灯箱弹窗 -->
+  <div class="lightbox-backdrop" id="showcase-lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title">
+    <div class="lightbox-dialog">
+      <button type="button" class="lightbox-close" data-lightbox-close aria-label="关闭弹窗">×</button>
+      <div class="lightbox-media">
+        <img id="lb-img" alt="" />
+      </div>
+      <div class="lightbox-details">
+        <span id="lb-cat" class="showcase-cat"></span>
+        <h3 id="lb-title"></h3>
+        <p id="lb-author"></p>
+        <p id="lb-mentor"></p>
+        <p id="lb-story"></p>
+        <a href="./booking.html" class="btn btn-primary">预约同款课程体验</a>
+        <div class="lightbox-nav-bar">
+          <button type="button" class="lightbox-nav-btn" data-lightbox-prev>← 上一个案例</button>
+          <span class="lightbox-counter" id="lb-counter">01 / 12</span>
+          <button type="button" class="lightbox-nav-btn" data-lightbox-next>下一个案例 →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="./index.html" class="brand-logo">讲舞堂</a>
+          <p class="footer-brand-desc">以剧场与美术馆标准打造当代艺术教育空间，让每一个热爱舞蹈与绘画的灵魂，都能拥有属于自己的代表作。</p>
+        </div>
+        <div>
+          <h4 class="footer-col-title">课程与展厅</h4>
+          <ul class="footer-links">
+            <li><a href="./dance.html">舞蹈课程体系</a></li>
+            <li><a href="./art.html">美术课程体系</a></li>
+            <li><a href="./showcase.html">学员风采与画展</a></li>
+            <li><a href="./booking.html">在线预约体验课</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">特色专业</h4>
+          <ul class="footer-links">
+            <li><a href="./dance.html">中国舞与古典身韵</a></li>
+            <li><a href="./dance.html">学院派芭蕾与现代舞</a></li>
+            <li><a href="./art.html">古典素描与油画研习</a></li>
+            <li><a href="./art.html">当代水墨与少儿美育</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">校区联系</h4>
+          <ul class="footer-links">
+            <li>咨询热线：400-860-2026</li>
+            <li>开放时间：周二至周日 09:30 - 21:00</li>
+            <li>旗舰校区：艺术创意产业园 A区 3号独栋美学馆</li>
+            <li>分校地址：南山文化艺术中心东翼 2F-3F</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 讲舞堂艺术培训中心 (JIANG WU TANG) 版权所有</span>
+        <span>少儿美育 · 成人形体与绘画 · 艺术升学指导</span>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="./js/vendor/lenis.min.js"></script>
+  <script defer src="./js/site-data.js"></script>
+  <script defer src="./js/main.js"></script>
+  <script defer src="./js/motion-effects.js"></script>
+  <script defer src="./js/vibe-interactions.js"></script>
+  <script defer src="./js/webgl-silk.js"></script>
+  <script defer src="./js/webgl-ripple.js"></script>
+  <script defer src="./js/fx-2026.js"></script>
+</body>
+</html>

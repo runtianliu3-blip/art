@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>舞蹈课程 — 讲舞堂 | 中国舞·芭蕾形体·现代舞·少儿启蒙</title>
+  <meta name="description" content="讲舞堂舞蹈学院开设中国舞古典身韵、学院派芭蕾形体、现代舞编创、少儿科学舞蹈启蒙及舞蹈艺考剧目定制课程。" />
+  <link rel="stylesheet" href="./css/styles.css" />
+  <link rel="stylesheet" href="./css/courses.css" />
+  <link rel="stylesheet" href="./css/vibe-interactions.css" />
+  <link rel="stylesheet" href="./css/fx-2026.css" />
+  <link rel="stylesheet" href="./css/flagship-2026.css" />
+  <link rel="stylesheet" href="./css/typography-2026.css" />
+</head>
+<body class="course-page course-page--dance">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand-logo">
+        <span>讲舞堂</span>
+        <span class="brand-logo-sub">Dance &amp; Fine Arts</span>
+      </a>
+
+      <button class="mobile-menu-toggle" type="button" data-mobile-toggle aria-label="展开导航菜单" aria-expanded="false" aria-controls="main-nav-links"></button>
+
+      <nav class="nav-wrap" data-nav-wrap aria-label="主导航">
+        <ul class="nav-links" id="main-nav-links">
+          <li><a href="./dance.html" class="nav-link active" aria-current="page">舞蹈课程</a></li>
+          <li><a href="./art.html" class="nav-link">美术课程</a></li>
+          <li><a href="./showcase.html" class="nav-link">学员风采</a></li>
+        </ul>
+        <a href="./booking.html?type=dance" class="btn btn-primary">预约体验课</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 舞蹈学院首屏 -->
+    <section class="course-hero" aria-labelledby="course-page-title">
+      <div class="container course-hero-layout">
+        <div class="course-hero-copy">
+          <nav class="course-breadcrumb" aria-label="当前位置">
+            <a href="./index.html">首页</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">舞蹈课程</span>
+          </nav>
+          <h1 id="course-page-title" class="course-hero-title">以身体丈量<br />艺术的维度</h1>
+          <p class="course-hero-lead">从科学的骨骼正位与呼吸训练出发，融合东方身韵之柔美与西方芭蕾、现代舞之张力，为 4 岁少儿至成年舞者构建循序渐进的舞台成长阶梯。</p>
+          <div class="course-hero-actions">
+            <a href="#course-catalog" class="btn btn-primary">
+              查看课程
+              <svg width="22" height="16" viewBox="0 0 22 16" fill="none" aria-hidden="true">
+                <path d="M2 8h17m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a href="./booking.html?type=dance" class="course-hero-link">预约体验课</a>
+          </div>
+        </div>
+        <div class="course-hero-visual" data-webgl-ripple>
+          <img src="./assets/images/showcase-stage.jpg" width="1376" height="768" alt="金色聚光灯下的中国舞群舞" fetchpriority="high" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 舞蹈课程列表与筛选 -->
+    <section id="course-catalog" class="section course-catalog" aria-labelledby="catalog-title">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 id="catalog-title" class="section-title">全阶段舞蹈专业课程</h2>
+            <p class="section-desc">点击下方分类快速筛选适合您或孩子的课程方向，支持一键带入课程预约试听。</p>
+          </div>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="舞蹈课程分类">
+          <button type="button" class="filter-pill active" data-dance-filter="all" aria-pressed="true">全部舞种</button>
+          <button type="button" class="filter-pill" data-dance-filter="classical" aria-pressed="false">中国舞 / 古典身韵</button>
+          <button type="button" class="filter-pill" data-dance-filter="ballet" aria-pressed="false">芭蕾形体与足尖</button>
+          <button type="button" class="filter-pill" data-dance-filter="contemporary" aria-pressed="false">现代舞与编创</button>
+          <button type="button" class="filter-pill" data-dance-filter="kids" aria-pressed="false">少儿舞蹈启蒙</button>
+          <button type="button" class="filter-pill" data-dance-filter="exam" aria-pressed="false">艺考与剧目精修</button>
+        </div>
+
+        <div id="dance-course-grid" class="course-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 四阶舞蹈进阶体系 -->
+    <section class="section course-method" aria-labelledby="method-title">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 id="method-title" class="section-title">四阶科学进阶培养闭环</h2>
+            <p class="section-desc">摒弃拔苗助长式的伤痛压腿，以运动解剖学与剧场表演美学双轮驱动。</p>
+          </div>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step-card">
+            <div class="step-index" aria-hidden="true">01</div>
+            <h3 class="step-title">体态评估与感知启蒙</h3>
+            <p class="step-desc">入学即建立个人体态与柔韧度档案，通过音乐节奏、呼吸提沉与关节灵活度训练唤醒身体意识。</p>
+          </li>
+          <li class="step-card">
+            <div class="step-index" aria-hidden="true">02</div>
+            <h3 class="step-title">学院派基训与核心控制</h3>
+            <p class="step-desc">系统开展把杆正位、地面核心力量与软开度科学拉伸，雕琢修长挺拔的身体线条与稳定性。</p>
+          </li>
+          <li class="step-card">
+            <div class="step-index" aria-hidden="true">03</div>
+            <h3 class="step-title">经典剧目与情感叙事</h3>
+            <p class="step-desc">每学期深入排练 1–2 支完整成品独舞或群舞剧目，打磨眼神、呼吸节奏与戏剧表现力。</p>
+          </li>
+          <li class="step-card">
+            <div class="step-index" aria-hidden="true">04</div>
+            <h3 class="step-title">年度大剧场灯光公演</h3>
+            <p class="step-desc">走进千人专业剧院，配备舞美灯光与多机位剧照跟拍，让每一次汗水都在聚光灯下闪耀成作品。</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 舞蹈导师与舞房标准 -->
+    <section class="section course-mentors" aria-labelledby="mentors-title">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 id="mentors-title" class="section-title">舞蹈教研核心导师</h2>
+            <p class="section-desc">全部毕业于国内外知名舞蹈学府，兼具舞台首席经验与耐心细致的课堂引导。</p>
+          </div>
+          <a href="./booking.html?type=dance" class="btn btn-primary">预约导师试听课</a>
+        </div>
+
+        <div class="mentor-grid" data-mentor-list="dance"></div>
+      </div>
+    </section>
+
+    <!-- 底部邀约 -->
+    <section class="cta-banner course-trial" data-webgl-silk="0.52" aria-labelledby="trial-title">
+      <div class="container cta-banner-inner">
+        <div>
+          <h2 id="trial-title" class="section-title">不确定适合哪种舞种？来现场感受一次</h2>
+          <p class="section-desc">
+            包含 10 分钟体态柔韧度评估 + 60 分钟实景小班课 + 15 分钟选课规划建议。
+          </p>
+        </div>
+        <a href="./booking.html?type=dance" class="btn btn-primary btn-lg">预约舞蹈体验课</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="./index.html" class="brand-logo">讲舞堂</a>
+          <p class="footer-brand-desc">以剧场与美术馆标准打造当代艺术教育空间，让每一个热爱舞蹈与绘画的灵魂，都能拥有属于自己的代表作。</p>
+        </div>
+        <div>
+          <h4 class="footer-col-title">课程与展厅</h4>
+          <ul class="footer-links">
+            <li><a href="./dance.html">舞蹈课程体系</a></li>
+            <li><a href="./art.html">美术课程体系</a></li>
+            <li><a href="./showcase.html">学员风采与画展</a></li>
+            <li><a href="./booking.html">在线预约体验课</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">特色专业</h4>
+          <ul class="footer-links">
+            <li><a href="./dance.html">中国舞与古典身韵</a></li>
+            <li><a href="./dance.html">学院派芭蕾与现代舞</a></li>
+            <li><a href="./art.html">古典素描与油画研习</a></li>
+            <li><a href="./art.html">当代水墨与少儿美育</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">校区联系</h4>
+          <ul class="footer-links">
+            <li>咨询热线：400-860-2026</li>
+            <li>开放时间：周二至周日 09:30 - 21:00</li>
+            <li>旗舰校区：艺术创意产业园 A区 3号独栋美学馆</li>
+            <li>分校地址：南山文化艺术中心东翼 2F-3F</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 讲舞堂艺术培训中心 (JIANG WU TANG) 版权所有</span>
+        <span>少儿美育 · 成人形体与绘画 · 艺术升学指导</span>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="./js/vendor/lenis.min.js"></script>
+  <script defer src="./js/site-data.js"></script>
+  <script defer src="./js/main.js"></script>
+  <script defer src="./js/vibe-interactions.js"></script>
+  <script defer src="./js/webgl-silk.js"></script>
+  <script defer src="./js/webgl-ripple.js"></script>
+  <script defer src="./js/fx-2026.js"></script>
+</body>
+</html>

@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>预约体验课 — 讲舞堂 | 在线预约舞蹈与美术一对一评估试听</title>
+  <meta name="description" content="在线预约讲舞堂舞蹈或美术体验课，尊享校区美学导览、专业形体/审美评估及沉浸式小班试听。" />
+  <link rel="stylesheet" href="./css/styles.css" />
+  <link rel="stylesheet" href="./css/inside.css" />
+  <link rel="stylesheet" href="./css/vibe-interactions.css" />
+  <link rel="stylesheet" href="./css/fx-2026.css" />
+  <link rel="stylesheet" href="./css/flagship-2026.css" />
+  <link rel="stylesheet" href="./css/typography-2026.css" />
+</head>
+<body class="inside-page booking-page">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand-logo">
+        <span>讲舞堂</span>
+        <span class="brand-logo-sub">Dance &amp; Fine Arts</span>
+      </a>
+
+      <button class="mobile-menu-toggle" type="button" data-mobile-toggle aria-label="展开导航菜单" aria-expanded="false" aria-controls="main-nav-links"></button>
+
+      <nav class="nav-wrap" data-nav-wrap aria-label="主导航">
+        <ul class="nav-links" id="main-nav-links">
+          <li><a href="./dance.html" class="nav-link">舞蹈课程</a></li>
+          <li><a href="./art.html" class="nav-link">美术课程</a></li>
+          <li><a href="./showcase.html" class="nav-link">学员风采</a></li>
+        </ul>
+        <a href="./booking.html" class="btn btn-primary" aria-current="page">预约体验课</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero inside-masthead" aria-labelledby="booking-heading">
+      <div class="container page-hero-shell">
+        <div class="page-hero-copy">
+          <nav class="breadcrumb" aria-label="当前位置">
+            <a href="./index.html">首页</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">预约体验课</span>
+          </nav>
+          <h1 id="booking-heading" class="page-hero-title">预约你的第一堂<br />艺术体验课</h1>
+          <p class="page-hero-lead">选择想体验的课程，了解上课内容与校区安排。</p>
+        </div>
+        <div class="page-hero-media booking-hero-media" data-webgl-ripple>
+          <img src="./assets/images/campus-space.jpg" alt="艺术教室空间示意" width="1376" height="768" fetchpriority="high" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section booking-section" aria-labelledby="booking-form-heading">
+      <div class="container">
+        <div class="booking-layout">
+          <div class="booking-form-card">
+            <form id="trial-booking-form" novalidate>
+              <div class="booking-form-heading">
+                <span class="booking-form-kicker">PRIVATE TRIAL RESERVATION · 私享试听预约</span>
+                <h2 id="booking-form-heading">定制您的第一堂艺术体验课</h2>
+                <div class="booking-perks-strip" aria-label="首次体验礼遇">
+                  <span>1对1 体态/审美测评</span>
+                  <span>全套舞房与进口画材</span>
+                  <span>纯享课堂 · 零推销压力</span>
+                </div>
+              </div>
+
+              <!-- 01 选择体验方向与课程 -->
+              <div class="form-step-block">
+                <div class="form-step-head">
+                  <span class="form-step-num">01</span>
+                  <span class="form-step-title">选择体验方向与意向课程</span>
+                </div>
+
+                <fieldset class="form-group form-group--full booking-course-types">
+                  <legend class="sr-only">选择体验方向</legend>
+                  <div class="type-selector">
+                    <div class="type-option">
+                      <input type="radio" id="type-dance" name="courseType" value="dance" checked />
+                      <label for="type-dance">
+                        <span class="type-option-top">
+                          <span class="type-option-idx">A · DANCE</span>
+                          <span class="type-option-check" aria-hidden="true">✓</span>
+                        </span>
+                        <strong>舞蹈课程</strong>
+                        <small>中国舞 / 芭蕾 / 现代舞</small>
+                      </label>
+                    </div>
+                    <div class="type-option">
+                      <input type="radio" id="type-art" name="courseType" value="art" />
+                      <label for="type-art">
+                        <span class="type-option-top">
+                          <span class="type-option-idx">B · FINE ARTS</span>
+                          <span class="type-option-check" aria-hidden="true">✓</span>
+                        </span>
+                        <strong>美术课程</strong>
+                        <small>素描 / 油画 / 当代水墨</small>
+                      </label>
+                    </div>
+                    <div class="type-option">
+                      <input type="radio" id="type-both" name="courseType" value="both" />
+                      <label for="type-both">
+                        <span class="type-option-top">
+                          <span class="type-option-idx">C · DUAL</span>
+                          <span class="type-option-check" aria-hidden="true">✓</span>
+                        </span>
+                        <strong>双科联报体验</strong>
+                        <small>动静双修 · 一站式测评</small>
+                      </label>
+                    </div>
+                  </div>
+                </fieldset>
+
+                <div class="form-grid" style="margin-top: 18px;">
+                  <div class="form-group">
+                    <label class="form-label" for="booking-course">意向细分课程 <span>*</span></label>
+                    <div class="select-wrap">
+                      <select id="booking-course" name="course" class="form-control" required></select>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="booking-age">学员年龄与基础 <span>*</span></label>
+                    <div class="select-wrap">
+                      <select id="booking-age" name="ageGroup" class="form-control" required>
+                        <option value="少儿启蒙（4–7岁）">少儿启蒙（4–7岁）</option>
+                        <option value="少儿成长（8–12岁）">少儿成长（8–12岁）</option>
+                        <option value="青少年进阶 / 艺考（13–17岁）">青少年进阶 / 艺考（13–17岁）</option>
+                        <option value="成人 · 零基础兴趣修养">成人 · 零基础兴趣修养</option>
+                        <option value="成人 · 有一定基础希望进阶">成人 · 有一定基础希望进阶</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 02 预约校区与时段 -->
+              <div class="form-step-block">
+                <div class="form-step-head">
+                  <span class="form-step-num">02</span>
+                  <span class="form-step-title">选择就近校区与到访时段</span>
+                </div>
+
+                <fieldset class="form-group form-group--full booking-course-types">
+                  <legend class="form-label">就近选择校区 <span>*</span></legend>
+                  <div class="campus-selector">
+                    <div class="campus-option">
+                      <input type="radio" id="campus-flagship" name="campus" value="旗舰美学中心校区（艺术创意园）" checked />
+                      <label for="campus-flagship">
+                        <span class="campus-option-head">
+                          <strong>旗舰美学中心校区</strong>
+                          <span class="campus-tag">推荐</span>
+                        </span>
+                        <small>艺术创意产业园 A区 3号独栋 · 免费停车 2 小时</small>
+                      </label>
+                    </div>
+                    <div class="campus-option">
+                      <input type="radio" id="campus-nanshan" name="campus" value="南山剧场分校区（文化艺术中心）" />
+                      <label for="campus-nanshan">
+                        <span class="campus-option-head">
+                          <strong>南山剧场分校区</strong>
+                          <span class="campus-tag">地铁直达</span>
+                        </span>
+                        <small>南山文化艺术中心东翼 2F–3F · 近专业剧场</small>
+                      </label>
+                    </div>
+                  </div>
+                </fieldset>
+
+                <div class="form-grid" style="margin-top: 18px;">
+                  <div class="form-group">
+                    <label class="form-label" for="booking-date">期望到访日期</label>
+                    <input type="date" id="booking-date" name="visitDate" class="form-control" />
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="booking-party">到访形式 / 同行人数</label>
+                    <div class="select-wrap">
+                      <select id="booking-party" name="visitParty" class="form-control">
+                        <option value="学员本人体验（1人）">学员本人体验（1人）</option>
+                        <option value="家长陪同少儿到访">家长陪同少儿到访</option>
+                        <option value="好友双人同行体验">好友双人同行体验</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="form-group form-group--full">
+                    <span class="form-label">期望到店时段 <span>*</span></span>
+                    <div class="slot-pills" role="radiogroup" aria-label="期望到店时段">
+                      <label class="slot-pill">
+                        <input type="radio" name="timeSlot" value="周六上午 (09:30-12:00)" checked />
+                        <span>周六上午 <em>09:30</em></span>
+                      </label>
+                      <label class="slot-pill">
+                        <input type="radio" name="timeSlot" value="周六下午 (14:00-18:00)" />
+                        <span>周六下午 <em>14:00</em></span>
+                      </label>
+                      <label class="slot-pill">
+                        <input type="radio" name="timeSlot" value="周日全天 (09:30-18:00)" />
+                        <span>周日全天 <em>任选</em></span>
+                      </label>
+                      <label class="slot-pill">
+                        <input type="radio" name="timeSlot" value="工作日晚间 (18:30-20:30)" />
+                        <span>工作日晚 <em>18:30</em></span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 03 填写联系信息 -->
+              <div class="form-step-block form-step-block--last">
+                <div class="form-step-head">
+                  <span class="form-step-num">03</span>
+                  <span class="form-step-title">填写学员与联系人信息</span>
+                </div>
+
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label class="form-label" for="booking-name">学员 / 联系人姓名 <span>*</span></label>
+                    <input
+                      type="text"
+                      id="booking-name"
+                      name="studentName"
+                      class="form-control"
+                      autocomplete="name"
+                      placeholder="例如：林同学 / 知遥妈妈"
+                      required
+                    />
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="booking-phone">联系手机号码 <span>*</span></label>
+                    <input
+                      type="tel"
+                      id="booking-phone"
+                      name="phone"
+                      class="form-control"
+                      autocomplete="tel"
+                      placeholder="请输入 11 位手机号或联系电话"
+                      pattern="[0-9\-+\s]{7,16}"
+                      required
+                    />
+                  </div>
+
+                  <div class="form-group form-group--full">
+                    <div class="notes-label-row">
+                      <label class="form-label" for="booking-notes">学习目标或特殊说明（选填）</label>
+                      <div class="notes-quick-chips" aria-label="快捷填写目标">
+                        <button type="button" class="quick-chip" data-note-chip="零基础希望改善体态与气质">+ 零基础塑形</button>
+                        <button type="button" class="quick-chip" data-note-chip="少儿兴趣启蒙，希望感受课堂氛围">+ 少儿启蒙</button>
+                        <button type="button" class="quick-chip" data-note-chip="计划准备艺考或艺术作品集">+ 艺考 / 作品集</button>
+                      </div>
+                    </div>
+                    <textarea
+                      id="booking-notes"
+                      name="notes"
+                      rows="3"
+                      class="form-control"
+                      placeholder="可填写过往是否有舞蹈/绘画经验、希望改善体态或备考目标等..."
+                    ></textarea>
+                  </div>
+                </div>
+
+                <p id="booking-form-error" class="booking-form-error" role="alert" aria-live="assertive"></p>
+
+                <div class="booking-submit-bar">
+                  <button type="submit" class="btn btn-primary btn-lg">
+                    保存预约意向 <span aria-hidden="true">→</span>
+                  </button>
+                  <p class="booking-demo-footnote">
+                    * 当前为官网预约演示，记录仅保存在您的本地浏览器；正式排课可致电 <strong>400-860-2026</strong> 确认。
+                  </p>
+                </div>
+              </div>
+            </form>
+
+            <!-- 提交成功状态：黑金私享体验邀约函 -->
+            <div id="booking-success-state" class="booking-success" aria-live="polite">
+              <div class="invitation-pass">
+                <div class="invitation-pass-top">
+                  <span class="invitation-brand">讲舞堂 · PRIVATE INVITATION</span>
+                  <span class="invitation-status">已登记预约意向</span>
+                </div>
+                <div class="invitation-code-row">
+                  <div>
+                    <span class="invitation-code-label">专属预约编号</span>
+                    <strong class="invitation-code-value" id="booking-ref-code">JWT-000000</strong>
+                  </div>
+                  <button type="button" class="invitation-copy-btn" id="booking-copy-btn">复制编号</button>
+                </div>
+                <div id="booking-result-summary" class="booking-result-summary"></div>
+                <p class="booking-success-copy">
+                  本条预约记录已保存至当前浏览器。请凭预约编号致电 400-860-2026 或联系校区顾问确认具体到访课位。
+                </p>
+              </div>
+              <div class="booking-success-actions">
+                <button type="button" id="booking-reset-btn" class="btn btn-outline-dark">继续预约其他课程</button>
+                <a href="./index.html" class="btn btn-primary">返回官网首页</a>
+              </div>
+            </div>
+          </div>
+
+          <aside class="booking-sidebar" aria-label="预约单实时预览与校区信息">
+            <!-- 实时同步的黑金预约单预览卡 -->
+            <section class="booking-live-ticket" aria-label="当前预约预览">
+              <div class="live-ticket-head">
+                <span class="live-ticket-kicker">LIVE PREVIEW · 实时预约单</span>
+                <span class="live-ticket-badge">私享体验</span>
+              </div>
+              <dl class="live-ticket-list">
+                <div>
+                  <dt>体验方向</dt>
+                  <dd id="preview-type">舞蹈课程</dd>
+                </div>
+                <div>
+                  <dt>意向课程</dt>
+                  <dd id="preview-course">中国舞与古典身韵</dd>
+                </div>
+                <div>
+                  <dt>年龄基础</dt>
+                  <dd id="preview-age">少儿启蒙（4–7岁）</dd>
+                </div>
+                <div>
+                  <dt>预约校区</dt>
+                  <dd id="preview-campus">旗舰美学中心校区</dd>
+                </div>
+                <div>
+                  <dt>到访形式</dt>
+                  <dd id="preview-party">学员本人体验（1人）</dd>
+                </div>
+                <div>
+                  <dt>期望时间</dt>
+                  <dd id="preview-time">周六上午 (09:30-12:00)</dd>
+                </div>
+              </dl>
+              <div class="live-ticket-foot">
+                <span>含 1对1 测评 + 60–90 分钟小班实景课</span>
+                <span>免费画材 / 舞房更衣</span>
+              </div>
+            </section>
+
+            <!-- 本地已保存预约记录（有记录时自动显现） -->
+            <section class="info-panel booking-history-panel" id="booking-history-panel" hidden>
+              <div class="booking-history-head">
+                <h2 class="info-panel-title" style="margin-bottom: 0;">本机最近预约</h2>
+                <button type="button" class="booking-history-clear" id="booking-history-clear">清空</button>
+              </div>
+              <ul class="booking-history-list" id="booking-history-list"></ul>
+            </section>
+
+            <section class="info-panel">
+              <h2 class="info-panel-title">首次到店体验包含</h2>
+              <ul class="info-list booking-experience-list">
+                <li>
+                  <img src="./assets/images/campus-space.jpg" width="1376" height="768" alt="" loading="lazy" />
+                  <div>
+                    <strong>美学空间导览与专业测评</strong>
+                    <span>1对1身体柔韧度/体态评估（舞蹈）或视觉观察力沟通（美术）。</span>
+                  </div>
+                </li>
+                <li>
+                  <img src="./assets/images/dance-kids.jpg" width="1200" height="896" alt="" loading="lazy" />
+                  <div>
+                    <strong>60–90分钟实景小班课</strong>
+                    <span>进入真实在读精品小班课堂，美术体验课免费使用全套进口画材并可带走画作。</span>
+                  </div>
+                </li>
+                <li>
+                  <img src="./assets/images/art-atelier.jpg" width="1376" height="768" alt="" loading="lazy" />
+                  <div>
+                    <strong>专属成长路径报告</strong>
+                    <span>课后主讲导师面对面沟通阶段学习建议，零推销压力，纯粹感受课堂品质。</span>
+                  </div>
+                </li>
+              </ul>
+            </section>
+
+            <section class="info-panel booking-contact">
+              <h2 class="info-panel-title">校区地址与咨询</h2>
+              <ul class="info-list">
+                <li>
+                  <strong>旗舰美学中心校区</strong>
+                  <span>艺术创意产业园 A区 3号独栋美学馆（地铁2号线艺术园站 B口步行300米，园区免费停车2小时）</span>
+                </li>
+                <li>
+                  <strong>南山剧场分校区</strong>
+                  <span>南山文化艺术中心东翼 2F-3F</span>
+                </li>
+                <li>
+                  <strong>官方电话与营业时间</strong>
+                  <span>400-860-2026（周二至周日 09:30 - 21:00）</span>
+                </li>
+              </ul>
+            </section>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--warm booking-faq" aria-labelledby="booking-faq-heading">
+      <div class="container booking-faq-inner">
+        <div class="booking-faq-intro">
+          <span class="booking-form-kicker">FAQ · 常见问题解答</span>
+          <h2 id="booking-faq-heading" class="section-title">体验课常见问题</h2>
+          <p class="booking-faq-lead">
+            首次走进舞房或天光画室不必有任何顾虑。这里整理了学员与家长预约前最关心的服装、画材、课时与补课安排。
+          </p>
+          <div class="booking-faq-concierge">
+            <span class="faq-concierge-label">仍有其他疑问？</span>
+            <strong class="faq-concierge-phone">400-860-2026</strong>
+            <span class="faq-concierge-hours">周二至周日 09:30 – 21:00 · 课程顾问一对一答疑</span>
+            <a href="tel:400-860-2026" class="inside-text-link" style="margin-top: 14px;">致电校区顾问 <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+
+        <div id="booking-faq-list" class="faq-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="./index.html" class="brand-logo">讲舞堂</a>
+          <p class="footer-brand-desc">以剧场与美术馆标准打造当代艺术教育空间，让每一个热爱舞蹈与绘画的灵魂，都能拥有属于自己的代表作。</p>
+        </div>
+        <div>
+          <h4 class="footer-col-title">课程与展厅</h4>
+          <ul class="footer-links">
+            <li><a href="./dance.html">舞蹈课程体系</a></li>
+            <li><a href="./art.html">美术课程体系</a></li>
+            <li><a href="./showcase.html">学员风采与画展</a></li>
+            <li><a href="./booking.html">在线预约体验课</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">特色专业</h4>
+          <ul class="footer-links">
+            <li><a href="./dance.html">中国舞与古典身韵</a></li>
+            <li><a href="./dance.html">学院派芭蕾与现代舞</a></li>
+            <li><a href="./art.html">古典素描与油画研习</a></li>
+            <li><a href="./art.html">当代水墨与少儿美育</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">校区联系</h4>
+          <ul class="footer-links">
+            <li>咨询热线：400-860-2026</li>
+            <li>开放时间：周二至周日 09:30 - 21:00</li>
+            <li>旗舰校区：艺术创意产业园 A区 3号独栋美学馆</li>
+            <li>分校地址：南山文化艺术中心东翼 2F-3F</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 讲舞堂艺术培训中心 (JIANG WU TANG) 版权所有</span>
+        <span>少儿美育 · 成人形体与绘画 · 艺术升学指导</span>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="./js/vendor/lenis.min.js"></script>
+  <script defer src="./js/site-data.js"></script>
+  <script defer src="./js/main.js"></script>
+  <script defer src="./js/vibe-interactions.js"></script>
+  <script defer src="./js/webgl-silk.js"></script>
+  <script defer src="./js/webgl-ripple.js"></script>
+  <script defer src="./js/fx-2026.js"></script>
+</body>
+</html>

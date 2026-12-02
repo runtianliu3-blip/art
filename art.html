@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>美术课程 — 讲舞堂 | 学院素描·油画色彩·当代水墨·少儿创意美育</title>
+  <meta name="description" content="讲舞堂美术画室提供学院派素描造型、油画与丙烯色彩、当代东方水墨、少儿综合材料美育及艺术升学作品集指导。" />
+  <link rel="stylesheet" href="./css/styles.css" />
+  <link rel="stylesheet" href="./css/courses.css" />
+  <link rel="stylesheet" href="./css/vibe-interactions.css" />
+  <link rel="stylesheet" href="./css/fx-2026.css" />
+  <link rel="stylesheet" href="./css/flagship-2026.css" />
+  <link rel="stylesheet" href="./css/typography-2026.css" />
+</head>
+<body class="course-page course-page--art">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand-logo">
+        <span>讲舞堂</span>
+        <span class="brand-logo-sub">Dance &amp; Fine Arts</span>
+      </a>
+
+      <button class="mobile-menu-toggle" type="button" data-mobile-toggle aria-label="展开导航菜单" aria-expanded="false" aria-controls="main-nav-links"></button>
+
+      <nav class="nav-wrap" data-nav-wrap aria-label="主导航">
+        <ul class="nav-links" id="main-nav-links">
+          <li><a href="./dance.html" class="nav-link">舞蹈课程</a></li>
+          <li><a href="./art.html" class="nav-link active" aria-current="page">美术课程</a></li>
+          <li><a href="./showcase.html" class="nav-link">学员风采</a></li>
+        </ul>
+        <a href="./booking.html?type=art" class="btn btn-primary">预约体验课</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 美术画室首屏 -->
+    <section class="course-hero" aria-labelledby="course-page-title">
+      <div class="container course-hero-layout">
+        <div class="course-hero-copy">
+          <nav class="course-breadcrumb" aria-label="当前位置">
+            <a href="./index.html">首页</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">美术课程</span>
+          </nav>
+          <h1 id="course-page-title" class="course-hero-title">在光影与笔触间<br />建构审美</h1>
+          <p class="course-hero-lead">置身北向自然天光画室，从古典石膏写生到架上厚涂油画、东方松烟水墨与综合材料实验，培养独立观察力与终身受用的艺术创造力。</p>
+          <div class="course-hero-actions">
+            <a href="#course-catalog" class="btn btn-primary">
+              查看课程
+              <svg width="22" height="16" viewBox="0 0 22 16" fill="none" aria-hidden="true">
+                <path d="M2 8h17m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a href="./booking.html?type=art" class="course-hero-link">预约体验课</a>
+          </div>
+        </div>
+        <div class="course-hero-visual" data-webgl-ripple>
+          <img src="./assets/images/art-atelier.jpg" width="1376" height="768" alt="天光下的画架、石膏像与静物" fetchpriority="high" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 美术课程列表与分类 -->
+    <section id="course-catalog" class="section course-catalog" aria-labelledby="catalog-title">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 id="catalog-title" class="section-title">全系列美术与视觉创作课程</h2>
+            <p class="section-desc">画室免费配备进口亚麻画布、手工宣纸及环保颜料画具，零基础或进阶创作者均可轻装到店上课。</p>
+          </div>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="美术课程分类">
+          <button type="button" class="filter-pill active" data-art-filter="all" aria-pressed="true">全部画种</button>
+          <button type="button" class="filter-pill" data-art-filter="academic" aria-pressed="false">学院派素描造型</button>
+          <button type="button" class="filter-pill" data-art-filter="painting" aria-pressed="false">油画与丙烯色彩</button>
+          <button type="button" class="filter-pill" data-art-filter="oriental" aria-pressed="false">当代水墨与书画</button>
+          <button type="button" class="filter-pill" data-art-filter="kids" aria-pressed="false">少儿创意美育</button>
+          <button type="button" class="filter-pill" data-art-filter="portfolio" aria-pressed="false">升学与作品集</button>
+        </div>
+
+        <div id="art-course-grid" class="course-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 美术四维教学方法论 -->
+    <section class="section course-method" aria-labelledby="method-title">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 id="method-title" class="section-title">拒绝简笔画模板 · 四维美育闭环</h2>
+            <p class="section-desc">守护每一双眼睛独特的观看方式，让技巧服务于真实的表达。</p>
+          </div>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step-card">
+            <div class="step-index" aria-hidden="true">01</div>
+            <h3 class="step-title">观看之道 · 实物写生</h3>
+            <p class="step-desc">坚持真石膏、时令花果器皿与人物实景写生，引导学员脱离照片依赖，建立三维空间立体直觉。</p>
+          </li>
+          <li class="step-card">
+            <div class="step-index" aria-hidden="true">02</div>
+            <h3 class="step-title">造型与色彩语法</h3>
+            <p class="step-desc">系统拆解构图节奏、明暗交界、冷暖对比与笔触肌理，打通西方古典写实与现代构成底层逻辑。</p>
+          </li>
+          <li class="step-card">
+            <div class="step-index" aria-hidden="true">03</div>
+            <h3 class="step-title">跨媒介自由实验</h3>
+            <p class="step-desc">鼓励尝试木炭、油彩、矿物水墨、拼贴与雕塑泥稿，在多元材料碰撞中寻找个人艺术风格。</p>
+          </li>
+          <li class="step-card">
+            <div class="step-index" aria-hidden="true">04</div>
+            <h3 class="step-title">美术馆装裱与策展</h3>
+            <p class="step-desc">完成作品均收录入个人数字作品集，择优装裱参与年度《生长》美术馆联展并颁发收藏证书。</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 美术导师团队 -->
+    <section class="section course-mentors" aria-labelledby="mentors-title">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 id="mentors-title" class="section-title">美术教研核心导师</h2>
+            <p class="section-desc">来自中央美术学院、中国美术学院的青年艺术家导师团，坚持现场执笔示范与一对一改画。</p>
+          </div>
+          <a href="./booking.html?type=art" class="btn btn-primary">预约画室体验课</a>
+        </div>
+
+        <div class="mentor-grid" data-mentor-list="art"></div>
+      </div>
+    </section>
+
+    <!-- 底部邀约 -->
+    <section class="cta-banner course-trial" data-webgl-silk="0.52" aria-labelledby="trial-title">
+      <div class="container cta-banner-inner">
+        <div>
+          <h2 id="trial-title" class="section-title">亲手完成你的第一幅装裱级画作</h2>
+          <p class="section-desc">
+            无需自带任何工具，90 分钟沉浸式天光画室体验，创作作品当天即可装袋带回家。
+          </p>
+        </div>
+        <a href="./booking.html?type=art" class="btn btn-primary btn-lg">预约美术体验课</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="./index.html" class="brand-logo">讲舞堂</a>
+          <p class="footer-brand-desc">以剧场与美术馆标准打造当代艺术教育空间，让每一个热爱舞蹈与绘画的灵魂，都能拥有属于自己的代表作。</p>
+        </div>
+        <div>
+          <h4 class="footer-col-title">课程与展厅</h4>
+          <ul class="footer-links">
+            <li><a href="./dance.html">舞蹈课程体系</a></li>
+            <li><a href="./art.html">美术课程体系</a></li>
+            <li><a href="./showcase.html">学员风采与画展</a></li>
+            <li><a href="./booking.html">在线预约体验课</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">特色专业</h4>
+          <ul class="footer-links">
+            <li><a href="./dance.html">中国舞与古典身韵</a></li>
+            <li><a href="./dance.html">学院派芭蕾与现代舞</a></li>
+            <li><a href="./art.html">古典素描与油画研习</a></li>
+            <li><a href="./art.html">当代水墨与少儿美育</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">校区联系</h4>
+          <ul class="footer-links">
+            <li>咨询热线：400-860-2026</li>
+            <li>开放时间：周二至周日 09:30 - 21:00</li>
+            <li>旗舰校区：艺术创意产业园 A区 3号独栋美学馆</li>
+            <li>分校地址：南山文化艺术中心东翼 2F-3F</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 讲舞堂艺术培训中心 (JIANG WU TANG) 版权所有</span>
+        <span>少儿美育 · 成人形体与绘画 · 艺术升学指导</span>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="./js/vendor/lenis.min.js"></script>
+  <script defer src="./js/site-data.js"></script>
+  <script defer src="./js/main.js"></script>
+  <script defer src="./js/vibe-interactions.js"></script>
+  <script defer src="./js/webgl-silk.js"></script>
+  <script defer src="./js/webgl-ripple.js"></script>
+  <script defer src="./js/fx-2026.js"></script>
+</body>
+</html>

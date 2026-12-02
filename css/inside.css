@@ -1,0 +1,1538 @@
+/* ==========================================================================
+   学员风采 & 预约体验课内页样式 (inside.css — 美术馆与私享邀约质感升级版)
+   ========================================================================== */
+
+.inside-page .inside-masthead {
+  min-height: 0;
+  padding-block: clamp(44px, 5vw, 76px);
+  background: var(--bg-ivory);
+  color: var(--text-primary);
+}
+
+.inside-page .page-hero-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  align-items: center;
+  gap: clamp(32px, 4.8vw, 76px);
+}
+
+.inside-page .page-hero-copy {
+  min-width: 0;
+}
+
+.inside-page .page-hero-copy .breadcrumb {
+  display: flex;
+  gap: 10px;
+  margin-block-end: 20px;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+}
+
+.inside-page .page-hero-title,
+.showcase-page .ring-hero-title,
+.booking-page .booking-form-heading h2,
+.booking-page .info-panel-title,
+.booking-page .booking-success h3 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  line-height: 1.22;
+}
+
+.inside-page .page-hero-title {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: clamp(2.35rem, 4.2vw, 4.1rem);
+}
+
+.inside-page .page-hero-lead {
+  max-width: 30em;
+  margin-block: 18px 0;
+  color: var(--text-secondary);
+  font-size: clamp(0.95rem, 1.18vw, 1.08rem);
+  line-height: 1.88;
+}
+
+/* 恢复舒展的建筑展厅画面比例（告别压扁条状裁切） */
+.inside-page .page-hero-media {
+  min-width: 0;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+  background: var(--bg-ivory-warm);
+}
+
+.inside-page .page-hero-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.1s var(--ease-editorial);
+}
+
+.inside-page .page-hero-media:hover img {
+  transform: scale(1.03);
+}
+
+.inside-page .inside-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-block-start: 28px;
+  padding-block-end: 5px;
+  border-bottom: 1px solid currentColor;
+  color: var(--accent-vermilion);
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+}
+
+.inside-page .inside-text-link:hover {
+  gap: 16px;
+}
+
+/* 学员风采 — 3D 环形画廊头部建筑标尺 */
+.showcase-page .ring-header-top {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.6vw, 40px);
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding-block: clamp(36px, 4.2vw, 56px) 10px;
+  text-align: left;
+}
+
+.showcase-page .ring-header-top::after {
+  content: "";
+  order: 1;
+  flex: 1;
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.showcase-page .ring-hero-title {
+  flex: 0 0 auto;
+  margin: 0;
+  color: #FAF6F0;
+  font-size: clamp(1.75rem, 2.8vw, 2.5rem);
+}
+
+.showcase-page .ring-hero-sub {
+  order: 2;
+  margin: 0;
+  color: var(--text-on-dark-muted);
+  font-size: 0.84rem;
+  letter-spacing: 0.14em;
+  text-align: right;
+}
+
+.showcase-page .ring-reduced-hint {
+  display: none;
+}
+
+.showcase-page .showcase-works-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px 32px;
+  margin-block-end: 40px;
+  padding-block-end: 22px;
+  border-bottom: 1px solid var(--border-light-strong);
+}
+
+.showcase-page .showcase-works-header .filter-bar {
+  margin: 0;
+}
+
+.showcase-page #full-showcase-grid .showcase-item--wide {
+  grid-column: auto;
+}
+
+.showcase-page #full-showcase-grid .showcase-thumb {
+  aspect-ratio: 16 / 10.5;
+}
+
+@media (min-width: 1120px) {
+  .showcase-page #full-showcase-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .showcase-page #full-showcase-grid .showcase-item--wide {
+    grid-column: span 2;
+  }
+
+  .showcase-page #full-showcase-grid .showcase-item--wide .showcase-thumb {
+    aspect-ratio: 16 / 8.3;
+  }
+}
+
+/* 口碑故事：美术馆策展级评语画廊（宣纸立体卡 + 黑金印章 + 成长里程碑） */
+.showcase-page .showcase-stories {
+  padding-block: clamp(64px, 6.5vw, 96px);
+}
+
+.showcase-stories-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px 36px;
+  margin-bottom: clamp(32px, 3.6vw, 48px);
+}
+
+.stories-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: var(--accent-vermilion);
+  margin-bottom: 10px;
+}
+
+.stories-kicker::before {
+  content: "";
+  width: 20px;
+  height: 1px;
+  background: var(--accent-vermilion);
+}
+
+.stories-proof-bar {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.stories-proof-item {
+  display: flex;
+  flex-direction: column;
+  padding-left: 20px;
+  border-left: 1px solid var(--border-light-strong);
+}
+
+.stories-proof-item strong {
+  font-size: 1.32rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--text-primary);
+}
+
+.stories-proof-item span {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  margin-top: 3px;
+  letter-spacing: 0.06em;
+}
+
+.showcase-page .showcase-story-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 2.4vw, 30px);
+}
+
+.showcase-page .showcase-story {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(24px, 2.6vw, 32px);
+  background: #FCF9F5;
+  border: 1px solid rgba(23, 20, 18, 0.09);
+  border-top: 2px solid rgba(194, 162, 116, 0.58);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 14px 36px rgba(18, 14, 11, 0.04);
+  transition: transform 0.35s var(--ease-editorial), border-color 0.3s ease, box-shadow 0.35s ease;
+}
+
+.showcase-page .showcase-story:hover {
+  transform: translateY(-4px);
+  border-top-color: var(--accent-vermilion);
+  border-color: rgba(181, 56, 28, 0.24);
+  box-shadow: 0 22px 48px rgba(18, 14, 11, 0.08);
+}
+
+.showcase-story-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.showcase-page .showcase-story-topic {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 2px;
+  background: rgba(181, 56, 28, 0.08);
+  color: var(--accent-vermilion);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+}
+
+.showcase-story-top .showcase-story-num {
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: rgba(130, 102, 62, 0.62);
+}
+
+.showcase-quote-mark {
+  font-family: var(--font-serif);
+  font-size: 2.6rem;
+  line-height: 0.72;
+  color: rgba(194, 162, 116, 0.56);
+  margin-bottom: 10px;
+  user-select: none;
+}
+
+.showcase-page .showcase-story blockquote {
+  margin: 0 0 24px;
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: #241F1B;
+  line-height: 1.96;
+}
+
+.showcase-page .showcase-story figcaption {
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 1px solid rgba(23, 20, 18, 0.09);
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.story-seal {
+  width: 38px;
+  height: 38px;
+  border-radius: 3px;
+  background: linear-gradient(145deg, #1A1512, #0E0C0A);
+  border: 1px solid rgba(216, 180, 128, 0.42);
+  color: #E5C799;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.story-author-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.story-author-meta strong {
+  color: var(--text-primary);
+  font-family: var(--font-serif);
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.story-author-meta span {
+  color: var(--text-muted);
+  font-size: 0.76rem;
+  margin-top: 2px;
+}
+
+.story-milestone-tag {
+  margin-left: auto;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  padding: 3px 8px;
+  border-radius: 2px;
+  border: 1px solid rgba(194, 162, 116, 0.45);
+  color: #7D5E33;
+  background: rgba(194, 162, 116, 0.1);
+  white-space: nowrap;
+}
+
+.showcase-page .lightbox-backdrop {
+  padding: clamp(16px, 3vw, 36px);
+}
+
+.showcase-page .lightbox-dialog {
+  max-height: 90dvh;
+  overflow: auto;
+}
+
+.showcase-page .lightbox-media img {
+  object-fit: contain;
+}
+
+/* ==========================================================================
+   预约体验课专页 — 私人艺术顾问邀约函与实时预约单系统 (2026 精修升级版)
+   ========================================================================== */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.booking-page .inside-masthead {
+  padding-block: clamp(36px, 4vw, 60px);
+}
+
+.booking-page .page-hero-shell {
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+}
+
+.booking-page .page-hero-title {
+  font-size: clamp(1.85rem, 2.6vw, 2.55rem);
+}
+
+.booking-page .page-hero-title span {
+  display: inline-block;
+}
+
+.booking-page .booking-hero-media {
+  aspect-ratio: 16 / 9.5;
+}
+
+.booking-page .booking-section {
+  padding-block: 0 clamp(68px, 7vw, 112px);
+}
+
+.booking-page .booking-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.38fr) minmax(300px, 0.92fr);
+  align-items: start;
+  gap: clamp(24px, 3.2vw, 44px);
+  padding-block-start: clamp(30px, 3.6vw, 44px);
+  border-top: 1px solid var(--border-light-strong);
+}
+
+/* 左侧：高阶温润宣纸白邀约表单容器 */
+.booking-page .booking-form-card {
+  min-width: 0;
+  padding: clamp(26px, 3.2vw, 44px);
+  border: 1px solid rgba(23, 20, 18, 0.1);
+  border-top: 2px solid var(--accent-vermilion);
+  border-radius: var(--radius-sm);
+  background: #FCF9F5;
+  box-shadow: 0 18px 48px rgba(18, 14, 11, 0.045);
+}
+
+.booking-page .booking-form-heading {
+  margin-block-end: 28px;
+  padding-block-end: 22px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.booking-form-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: var(--accent-vermilion);
+  margin-bottom: 10px;
+}
+
+.booking-form-kicker::before {
+  content: "";
+  width: 18px;
+  height: 1px;
+  background: var(--accent-vermilion);
+}
+
+.booking-page .booking-form-heading h2,
+.booking-page .booking-success h3 {
+  font-size: clamp(1.36rem, 1.8vw, 1.68rem);
+  color: var(--text-primary);
+}
+
+.booking-perks-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 14px;
+}
+
+.booking-perks-strip span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.booking-perks-strip span::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  background: var(--accent-bronze);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+/* 三步分节视觉韵律 */
+.form-step-block {
+  padding-bottom: 26px;
+  margin-bottom: 26px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.form-step-block--last {
+  padding-bottom: 0;
+  margin-bottom: 0;
+  border-bottom: none;
+}
+
+.form-step-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.form-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 26px;
+  padding: 0 7px;
+  font-family: var(--font-serif);
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  color: var(--accent-vermilion);
+  border: 1px solid rgba(181, 56, 28, 0.28);
+  border-radius: 2px;
+  background: rgba(181, 56, 28, 0.05);
+}
+
+.form-step-title {
+  font-family: var(--font-serif);
+  font-size: 1.04rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--text-primary);
+}
+
+.booking-page .form-grid,
+.booking-page .type-selector {
+  display: grid;
+  gap: 16px;
+}
+
+.booking-page .form-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.booking-page .form-group {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.booking-page .form-group--full {
+  grid-column: 1 / -1;
+}
+
+.booking-page .form-label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+}
+
+.booking-page .form-label span {
+  color: var(--accent-vermilion);
+}
+
+/* 优雅输入框与单箭头原生下拉控件（全浏览器零双箭头冲突） */
+.select-wrap {
+  position: relative;
+}
+
+.booking-page .form-control {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 10px 14px;
+  border: 1px solid rgba(23, 20, 18, 0.16);
+  border-radius: 3px;
+  background-color: #FFFFFF;
+  color: var(--text-primary);
+  font-size: 0.92rem;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+}
+
+.select-wrap select.form-control {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  padding-right: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.5 4.25L6 7.75L9.5 4.25' stroke='%235A5147' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 12px 12px;
+  cursor: pointer;
+}
+
+.select-wrap select.form-control::picker-icon {
+  display: none;
+}
+
+.booking-page .form-control:hover {
+  border-color: rgba(23, 20, 18, 0.3);
+}
+
+.booking-page .form-control:focus {
+  outline: none;
+  border-color: var(--accent-vermilion);
+  box-shadow: 0 0 0 3px rgba(181, 56, 28, 0.1);
+  background-color: #FFFFFF;
+}
+
+.booking-page .form-control.is-invalid {
+  border-color: #B5381C;
+  box-shadow: 0 0 0 3px rgba(181, 56, 28, 0.14);
+}
+
+.booking-page textarea.form-control {
+  resize: vertical;
+  min-height: 92px;
+  line-height: 1.75;
+}
+
+.booking-page .booking-course-types {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.booking-page .booking-course-types legend {
+  margin-block-end: 9px;
+}
+
+/* 01 体验方向画廊甄选卡 */
+.booking-page .type-selector {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.booking-page .type-option label {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  height: 100%;
+  min-height: 94px;
+  padding: 13px 15px;
+  border: 1px solid rgba(23, 20, 18, 0.14);
+  border-radius: 3px;
+  background: #FFFFFF;
+  text-align: left;
+  line-height: 1.45;
+  transition: border-color 0.24s ease, background-color 0.24s ease, transform 0.24s ease, box-shadow 0.24s ease;
+}
+
+.booking-page .type-option label:hover {
+  border-color: rgba(181, 56, 28, 0.45);
+  transform: translateY(-1px);
+}
+
+.type-option-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.type-option-idx {
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: var(--text-muted);
+}
+
+.type-option-check {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid rgba(23, 20, 18, 0.2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.68rem;
+  color: transparent;
+  transition: all 0.22s ease;
+}
+
+.booking-page .type-option label strong {
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-primary);
+}
+
+.booking-page .type-option label small {
+  color: var(--text-muted);
+  font-size: 0.76rem;
+  margin-top: 3px;
+}
+
+.booking-page .type-option input:checked + label {
+  border-color: var(--accent-vermilion);
+  background: #FDF5F1;
+  box-shadow: 0 8px 20px rgba(181, 56, 28, 0.08);
+}
+
+.booking-page .type-option input:checked + label .type-option-idx {
+  color: var(--accent-vermilion);
+}
+
+.booking-page .type-option input:checked + label .type-option-check {
+  background: var(--accent-vermilion);
+  border-color: var(--accent-vermilion);
+  color: #FAF6F0;
+}
+
+.booking-page .type-option input:checked + label strong {
+  color: var(--accent-vermilion);
+}
+
+.booking-page .type-option input:focus-visible + label {
+  outline: 2px solid var(--accent-vermilion);
+  outline-offset: 2px;
+}
+
+/* 02 校区双选卡 */
+.campus-selector {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.campus-option {
+  position: relative;
+}
+
+.campus-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.campus-option label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  height: 100%;
+  padding: 13px 15px;
+  border: 1px solid rgba(23, 20, 18, 0.14);
+  border-radius: 3px;
+  background: #FFFFFF;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.campus-option label:hover {
+  border-color: rgba(181, 56, 28, 0.45);
+}
+
+.campus-option-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.campus-option label strong {
+  font-family: var(--font-serif);
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.campus-tag {
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  padding: 2px 7px;
+  border-radius: 2px;
+  background: rgba(194, 162, 116, 0.16);
+  color: #7D5E33;
+}
+
+.campus-option label small {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.campus-option input:checked + label {
+  border-color: var(--accent-vermilion);
+  background: #FDF5F1;
+}
+
+.campus-option input:checked + label strong {
+  color: var(--accent-vermilion);
+}
+
+.campus-option input:checked + label .campus-tag {
+  background: rgba(181, 56, 28, 0.12);
+  color: var(--accent-vermilion);
+}
+
+.campus-option input:focus-visible + label {
+  outline: 2px solid var(--accent-vermilion);
+  outline-offset: 2px;
+}
+
+/* 02 期望时段一键胶囊组（桌面端 4 列横排无留白洞，窄屏自动折成 2×2） */
+.slot-pills {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 1180px) {
+  .slot-pills {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.slot-pill {
+  position: relative;
+  cursor: pointer;
+}
+
+.slot-pill input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.slot-pill span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid rgba(23, 20, 18, 0.14);
+  border-radius: 3px;
+  background: #FFFFFF;
+  font-size: 0.82rem;
+  color: var(--text-primary);
+  transition: all 0.2s ease;
+}
+
+.slot-pill em {
+  font-style: normal;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.slot-pill:hover span {
+  border-color: rgba(181, 56, 28, 0.42);
+}
+
+.slot-pill input:checked + span {
+  border-color: var(--accent-vermilion);
+  background: #14110F;
+  color: #FAF6F0;
+}
+
+.slot-pill input:checked + span em {
+  color: #D8B480;
+}
+
+.slot-pill input:focus-visible + span {
+  outline: 2px solid var(--accent-vermilion);
+  outline-offset: 2px;
+}
+
+/* 03 备注快捷填写标签 */
+.notes-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.notes-quick-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.quick-chip {
+  padding: 3px 10px;
+  border: 1px solid rgba(23, 20, 18, 0.14);
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.quick-chip:hover {
+  border-color: var(--accent-vermilion);
+  color: var(--accent-vermilion);
+  background: #FDF5F1;
+}
+
+.booking-form-error {
+  margin-top: 12px;
+  font-size: 0.82rem;
+  color: #B5381C;
+  min-height: 0;
+}
+
+.booking-form-error:empty {
+  display: none;
+}
+
+.booking-submit-bar {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.booking-submit-bar .btn {
+  min-width: min(260px, 100%);
+  padding: 13px 32px;
+}
+
+.booking-demo-footnote {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+
+.booking-demo-footnote strong {
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+/* 提交成功：黑金私享体验邀约函 */
+.booking-page .booking-success {
+  display: none;
+  padding: 4px 0;
+  text-align: left;
+}
+
+.booking-page .booking-success.visible {
+  display: block;
+}
+
+.invitation-pass {
+  background: linear-gradient(155deg, #161210 0%, #0D0B0A 100%);
+  color: #FAF6F0;
+  border: 1px solid rgba(194, 162, 116, 0.36);
+  border-radius: 4px;
+  padding: clamp(24px, 3vw, 34px);
+  box-shadow: 0 24px 56px rgba(12, 10, 9, 0.22);
+}
+
+.invitation-pass-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(244, 239, 232, 0.12);
+}
+
+.invitation-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-serif);
+  font-size: 0.82rem;
+  letter-spacing: 0.18em;
+  color: #D8B480;
+}
+
+.invitation-brand::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: var(--accent-vermilion);
+  transform: rotate(45deg);
+}
+
+.invitation-status {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(181, 56, 28, 0.22);
+  border: 1px solid rgba(181, 56, 28, 0.55);
+  color: #FFD9CE;
+}
+
+.invitation-code-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 0;
+  border-bottom: 1px dashed rgba(194, 162, 116, 0.28);
+}
+
+.invitation-code-label {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  color: rgba(247, 243, 236, 0.58);
+  margin-bottom: 4px;
+}
+
+.invitation-code-value {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 2.2vw, 1.95rem);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: #FAF6F0;
+  font-variant-numeric: tabular-nums;
+}
+
+.invitation-copy-btn {
+  padding: 8px 16px;
+  border: 1px solid rgba(194, 162, 116, 0.45);
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #FAF6F0;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.invitation-copy-btn:hover {
+  background: var(--accent-vermilion);
+  border-color: var(--accent-vermilion);
+}
+
+.booking-page .booking-result-summary {
+  margin: 18px 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  display: grid;
+  gap: 10px;
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: rgba(247, 243, 236, 0.86);
+  overflow-wrap: anywhere;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid rgba(244, 239, 232, 0.08);
+}
+
+.summary-row span {
+  color: rgba(247, 243, 236, 0.54);
+  flex-shrink: 0;
+}
+
+.summary-row strong {
+  color: #FAF6F0;
+  font-weight: 500;
+  text-align: right;
+}
+
+.booking-page .booking-success-copy {
+  margin: 16px 0 0;
+  font-size: 0.78rem;
+  line-height: 1.7;
+  color: rgba(247, 243, 236, 0.62);
+}
+
+.booking-page .booking-success-actions {
+  margin-top: 22px;
+  display: flex;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* 右侧：黑金实时预约单预览 + 行程礼遇 + 校区信息 */
+.booking-page .booking-sidebar {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  padding-inline-start: 0;
+  border-inline-start: 0;
+}
+
+@media (min-width: 961px) {
+  .booking-page .booking-sidebar {
+    position: sticky;
+    top: calc(var(--header-height) + 20px);
+  }
+}
+
+.booking-live-ticket {
+  background: linear-gradient(160deg, #161210 0%, #0E0C0A 100%);
+  color: #FAF6F0;
+  border: 1px solid rgba(194, 162, 116, 0.3);
+  border-radius: 4px;
+  padding: 24px 24px 20px;
+  box-shadow: 0 20px 44px rgba(12, 10, 9, 0.14);
+}
+
+.live-ticket-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid rgba(244, 239, 232, 0.12);
+}
+
+.live-ticket-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  color: #D8B480;
+}
+
+.live-ticket-kicker::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  background: var(--accent-vermilion);
+  transform: rotate(45deg);
+}
+
+.live-ticket-badge {
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  padding: 2px 8px;
+  border: 1px solid rgba(216, 180, 128, 0.36);
+  border-radius: 2px;
+  color: rgba(247, 243, 236, 0.82);
+}
+
+.live-ticket-list {
+  display: grid;
+  gap: 10px;
+}
+
+.live-ticket-list > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 14px;
+  padding-bottom: 9px;
+  border-bottom: 1px dashed rgba(244, 239, 232, 0.1);
+}
+
+.live-ticket-list > div:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.live-ticket-list dt {
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  color: rgba(247, 243, 236, 0.54);
+  flex-shrink: 0;
+}
+
+.live-ticket-list dd {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #FAF6F0;
+  text-align: right;
+  margin: 0;
+}
+
+.live-ticket-foot {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(244, 239, 232, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 0.74rem;
+  color: rgba(216, 180, 128, 0.84);
+}
+
+/* 本机最近预约记录 */
+.booking-history-panel {
+  padding: 18px 20px !important;
+  border: 1px solid var(--border-light-strong);
+  border-radius: 4px;
+  background: #FCF9F5 !important;
+}
+
+.booking-history-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.booking-history-clear {
+  background: none;
+  border: none;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.booking-history-clear:hover {
+  color: var(--accent-vermilion);
+}
+
+.booking-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.booking-history-item {
+  padding: 10px 12px;
+  background: #FFFFFF;
+  border: 1px solid var(--border-light);
+  border-radius: 3px;
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.booking-history-item strong {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-serif);
+  font-size: 0.86rem;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.booking-history-item code {
+  font-family: var(--font-serif);
+  color: var(--accent-vermilion);
+  font-size: 0.8rem;
+}
+
+.booking-page .info-panel {
+  padding: 0;
+  background: transparent;
+  color: var(--text-primary);
+}
+
+.booking-page .info-panel-title {
+  margin-block-end: 16px;
+  color: var(--text-primary);
+  font-size: clamp(1.16rem, 1.45vw, 1.36rem);
+}
+
+.booking-page .info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.booking-page .info-list strong {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--text-primary);
+  font-family: var(--font-serif);
+  font-size: 0.96rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.booking-page .info-list span {
+  display: block;
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  line-height: 1.72;
+}
+
+.booking-page .booking-experience-list li {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  border-top: 1px solid var(--border-light);
+}
+
+.booking-page .booking-experience-list li:last-child {
+  border-bottom: 1px solid var(--border-light);
+}
+
+.booking-page .booking-experience-list img {
+  width: 92px;
+  height: 70px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-xs);
+}
+
+.booking-page .booking-contact {
+  padding-block-start: 22px;
+  border-top: 1px solid var(--border-light-strong);
+}
+
+.booking-page .booking-contact li {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.booking-page .booking-contact li:last-child {
+  border-bottom: none;
+}
+
+/* 预约页 FAQ：严格顶对齐双栏 + 左侧直通顾问卡 + 右侧宣纸风琴卡片 */
+.booking-page .booking-faq {
+  padding-block: clamp(64px, 6.5vw, 96px);
+}
+
+.booking-page .booking-faq-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  align-items: start;
+  gap: clamp(28px, 4.4vw, 64px);
+}
+
+.booking-faq-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.booking-faq-lead {
+  margin-top: 14px;
+  font-size: 0.9rem;
+  line-height: 1.85;
+  color: var(--text-secondary);
+  max-width: 30em;
+}
+
+.booking-faq-concierge {
+  margin-top: 26px;
+  width: 100%;
+  padding: 22px 24px;
+  background: #FCF9F5;
+  border: 1px solid rgba(23, 20, 18, 0.09);
+  border-left: 2px solid var(--accent-vermilion);
+  border-radius: 3px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.faq-concierge-label {
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+}
+
+.faq-concierge-phone {
+  margin-top: 6px;
+  font-family: var(--font-serif);
+  font-size: 1.38rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--text-primary);
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "lnum" 1, "tnum" 1;
+}
+
+.faq-concierge-hours {
+  margin-top: 4px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.booking-page .booking-faq-inner .faq-list {
+  margin: 0;
+  border-top: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.booking-page .faq-item {
+  background: #FCF9F5;
+  border: 1px solid rgba(23, 20, 18, 0.09);
+  border-radius: 3px;
+  overflow: hidden;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.booking-page .faq-item.open {
+  border-color: rgba(181, 56, 28, 0.34);
+  box-shadow: 0 12px 30px rgba(18, 14, 11, 0.05);
+}
+
+.booking-page .faq-question {
+  padding: 20px 22px;
+  font-size: 1rem;
+  line-height: 1.5;
+  gap: 18px;
+}
+
+.faq-question-main {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.faq-index {
+  font-family: var(--font-serif);
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--accent-vermilion);
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "lnum" 1, "tnum" 1;
+  flex-shrink: 0;
+}
+
+.faq-toggle-icon {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(23, 20, 18, 0.16);
+  background: #FFFFFF;
+  flex-shrink: 0;
+  transition: background-color 0.24s ease, border-color 0.24s ease, transform 0.28s var(--ease-editorial);
+}
+
+.faq-toggle-icon::before,
+.faq-toggle-icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 1.5px;
+  background: var(--text-primary);
+  transform: translate(-50%, -50%);
+  transition: background-color 0.24s ease;
+}
+
+.faq-toggle-icon::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.booking-page .faq-item.open .faq-toggle-icon {
+  background: var(--accent-vermilion);
+  border-color: var(--accent-vermilion);
+  transform: rotate(45deg);
+}
+
+.booking-page .faq-item.open .faq-toggle-icon::before,
+.booking-page .faq-item.open .faq-toggle-icon::after {
+  background: #FAF6F0;
+}
+
+.booking-page .faq-answer {
+  padding: 0 22px 22px 54px;
+  font-size: 0.9rem;
+  line-height: 1.88;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 960px) {
+  .booking-page .booking-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .inside-page .page-hero-shell,
+  .showcase-page .showcase-story-grid,
+  .booking-page .booking-faq-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .campus-selector {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .showcase-page .ring-header-top {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .showcase-page .ring-header-top::after {
+    content: none;
+  }
+
+  .showcase-page .ring-hero-sub {
+    text-align: left;
+  }
+
+  .showcase-page .lightbox-media {
+    min-height: 0;
+  }
+
+  .showcase-page .lightbox-media img {
+    max-height: 40dvh;
+  }
+}
+
+@media (max-width: 560px) {
+  .booking-page .form-grid,
+  .booking-page .type-selector,
+  .slot-pills {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .booking-page .booking-submit-bar .btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .showcase-page .ring-motion-hint {
+    display: none;
+  }
+
+  .showcase-page .ring-reduced-hint {
+    display: block;
+  }
+}

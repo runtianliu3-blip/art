@@ -1,0 +1,591 @@
+/* ==========================================================================
+   讲舞堂官网 — 2026 Awwwards SOTY 旗舰级宏阔格局重构 (flagship-2026.css)
+   核心升级：
+   1. 首页 100svh 无界满屏剧场开幕 + 首屏透明悬浮顶栏（零腰斩、完整雕塑台座）
+   2. 剧场开幕仪式帷幕 (0.85s 丝滑掀幕，仅单次会话触发)
+   3. 消灭 9 次斑马纹跳切：重构为「暗黑序幕 → 宣纸画馆 → 暗黑大展」三幕宏大乐章
+   4. 巨幕动能排版幕间带 (Kinetic Velocity Marquee · 随滚动速度倾斜加速)
+   5. 暗黑全幅双翼画作展厅 + WebGL2 液态绸缎水波画布层
+   6. 2026 原生 CSS Scroll-Driven Animations (animation-timeline: view() 卷轴式揭幕)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. 剧场开幕仪式帷幕 (Theatrical Preloader Curtain · 极速 0.85s)
+   -------------------------------------------------------------------------- */
+.stage-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 9800;
+  background: #090807;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  color: #FAF6F0;
+  transform: translateY(0%);
+  transition: transform 0.92s cubic-bezier(0.76, 0, 0.24, 1), visibility 0.92s;
+  will-change: transform;
+}
+
+.stage-curtain.is-done {
+  transform: translateY(-102%);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.stage-curtain-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 3.8vw, 3.2rem);
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  color: #FAF6F0;
+}
+
+.stage-curtain-mark::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  background: var(--accent-vermilion);
+  transform: rotate(45deg);
+}
+
+.stage-curtain-sub {
+  font-size: 0.72rem;
+  letter-spacing: 0.42em;
+  color: var(--accent-bronze);
+  text-transform: uppercase;
+}
+
+.stage-curtain-meter {
+  width: min(260px, 60vw);
+  height: 1px;
+  background: rgba(244, 239, 232, 0.14);
+  position: relative;
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.stage-curtain-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent-vermilion), var(--accent-bronze));
+  transition: width 0.22s linear;
+}
+
+.stage-curtain-num {
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  letter-spacing: 0.2em;
+  color: rgba(244, 239, 232, 0.56);
+  font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------------------------------
+   2. 首页悬浮透明顶栏 + 真正满屏 100svh 史诗级剧场首屏
+   -------------------------------------------------------------------------- */
+body.home-flagship .site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background-color: rgba(12, 10, 9, 0.18);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom-color: rgba(244, 239, 232, 0.08);
+}
+
+body.home-flagship .site-header.is-scrolled {
+  background-color: rgba(10, 8, 7, 0.94);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border-bottom-color: rgba(194, 162, 116, 0.22);
+}
+
+body.home-flagship .hero-section {
+  min-height: 700px;
+  height: 100svh;
+  max-height: 1080px;
+  padding-top: var(--header-height);
+  padding-bottom: 112px;
+}
+
+/* 完整展现青铜舞者、大理石台座与红绸，零底部截断 */
+body.home-flagship .hero-bg-img {
+  object-position: 68% 58%;
+}
+
+body.home-flagship .hero-section::before {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(9, 8, 7, 0.96) 0%,
+      rgba(9, 8, 7, 0.78) 30%,
+      rgba(9, 8, 7, 0.22) 56%,
+      rgba(9, 8, 7, 0.06) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(9, 8, 7, 0.55) 0%,
+      rgba(9, 8, 7, 0) 20%,
+      rgba(9, 8, 7, 0) 76%,
+      rgba(9, 8, 7, 0.92) 100%
+    );
+}
+
+body.home-flagship .hero-content {
+  max-width: 720px;
+}
+
+body.home-flagship .hero-title {
+  font-size: clamp(3.4rem, 6.2vw, 6.1rem);
+  line-height: 1.14;
+  letter-spacing: 0.09em;
+  margin-bottom: 24px;
+}
+
+body.home-flagship .hero-subtitle {
+  font-size: clamp(1.02rem, 1.45vw, 1.24rem);
+  letter-spacing: 0.26em;
+  margin-bottom: 44px;
+}
+
+/* 首屏底部悬浮玻璃门户直达条：100svh 满屏震撼的同时，0 滚动一键直达舞蹈/美术/3D展厅 */
+.hero-portal-dock {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 6;
+  border-top: 1px solid rgba(244, 239, 232, 0.12);
+  background: rgba(12, 10, 9, 0.56);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.hero-portal-dock-inner {
+  max-width: var(--header-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  align-items: stretch;
+}
+
+.hero-dock-portal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 26px 20px 0;
+  border-right: 1px solid rgba(244, 239, 232, 0.1);
+  color: var(--text-on-dark);
+  transition: background-color 0.35s var(--ease-editorial), padding-left 0.35s var(--ease-editorial);
+}
+
+.hero-dock-portal + .hero-dock-portal {
+  padding-left: 26px;
+}
+
+.hero-dock-portal:hover {
+  background: rgba(181, 56, 28, 0.12);
+}
+
+.hero-dock-num {
+  display: block;
+  font-size: 0.66rem;
+  letter-spacing: 0.24em;
+  color: var(--accent-bronze);
+  margin-bottom: 3px;
+}
+
+.hero-dock-name {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: #FAF6F0;
+}
+
+.hero-dock-sub {
+  display: block;
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  color: rgba(244, 239, 232, 0.54);
+  margin-top: 2px;
+}
+
+.hero-dock-arrow {
+  font-size: 1.1rem;
+  color: var(--accent-bronze);
+  transition: transform 0.32s var(--ease-editorial), color 0.28s ease;
+}
+
+.hero-dock-portal:hover .hero-dock-arrow {
+  transform: translate(4px, -4px);
+  color: #FFFFFF;
+}
+
+.hero-dock-status {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-left: 26px;
+}
+
+/* 将旧 hero-stage-hud 整合到新 hero-portal-dock，避免重叠 */
+body.home-flagship .hero-stage-hud {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   3. 巨幕动能排版幕间带 (Kinetic Velocity Marquee · 随滚动速度倾斜加速)
+   -------------------------------------------------------------------------- */
+.kinetic-marquee-band {
+  position: relative;
+  background: #090807;
+  border-top: 1px solid rgba(244, 239, 232, 0.08);
+  border-bottom: 1px solid rgba(244, 239, 232, 0.1);
+  padding: clamp(26px, 3vw, 44px) 0;
+  overflow: clip;
+  user-select: none;
+}
+
+.kinetic-marquee-track {
+  display: flex;
+  width: max-content;
+  gap: clamp(36px, 4.5vw, 68px);
+  align-items: center;
+  will-change: transform;
+}
+
+.kinetic-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(32px, 4vw, 60px);
+  white-space: nowrap;
+}
+
+.kinetic-word-solid {
+  font-family: var(--font-serif);
+  font-size: clamp(2.4rem, 5vw, 5.2rem);
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  color: rgba(244, 239, 232, 0.9);
+  line-height: 1;
+}
+
+.kinetic-word-outline {
+  font-family: var(--font-serif);
+  font-size: clamp(2.4rem, 5vw, 5.2rem);
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(194, 162, 116, 0.52);
+  line-height: 1;
+}
+
+.kinetic-diamond {
+  width: 8px;
+  height: 8px;
+  background: var(--accent-vermilion);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   4. 第一幕延续：暗黑剧场级「舞蹈 × 美术」巨幅双翼灯箱画作 (WebGL2 水波互动)
+   -------------------------------------------------------------------------- */
+body.home-flagship .dual-portal-section {
+  background: linear-gradient(180deg, #090807 0%, #100D0B 100%);
+  padding: clamp(64px, 6.5vw, 108px) 0 clamp(80px, 8vw, 128px);
+  color: var(--text-on-dark);
+}
+
+.dual-portal-intro {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  margin-bottom: clamp(32px, 3.6vw, 52px);
+  padding-bottom: 24px;
+  border-bottom: 1px solid rgba(244, 239, 232, 0.12);
+  flex-wrap: wrap;
+}
+
+.dual-portal-intro-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 3vw, 2.8rem);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: #FAF6F0;
+}
+
+.dual-portal-intro-note {
+  font-size: 0.84rem;
+  letter-spacing: 0.12em;
+  color: var(--text-on-dark-muted);
+}
+
+body.home-flagship .dual-portal-grid {
+  gap: clamp(24px, 2.8vw, 40px);
+}
+
+body.home-flagship .portal-card {
+  aspect-ratio: 16 / 10.2;
+  border: 1px solid rgba(194, 162, 116, 0.24);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 30px 72px rgba(0, 0, 0, 0.55);
+}
+
+body.home-flagship .portal-card:hover {
+  border-color: rgba(194, 162, 116, 0.68);
+}
+
+/* 首页悬浮顶栏锚点净空 + 扇形剧场钉住阶段避让 76px 顶栏 */
+body.home-flagship section[id] {
+  scroll-margin-top: calc(var(--header-height) + 12px);
+}
+
+body.home-flagship .fan-pin-stage {
+  padding-block: calc(var(--header-height) + 64px) 68px;
+}
+
+body.home-flagship .fan-progress-bar {
+  inset-block-start: calc(var(--header-height) + 20px);
+}
+
+/* 暗黑剧场画作灯箱构图：彻底去除旧版左上角泛白雾斑，让双翼实景高清通透，底部落黑金展签 */
+body.home-flagship .portal-card--dance::before,
+body.home-flagship .portal-card--art::before {
+  z-index: 2;
+  background: linear-gradient(
+    180deg,
+    rgba(9, 8, 7, 0.04) 0%,
+    rgba(9, 8, 7, 0.12) 40%,
+    rgba(9, 8, 7, 0.74) 72%,
+    rgba(9, 8, 7, 0.95) 100%
+  );
+}
+
+body.home-flagship .portal-card-content {
+  z-index: 3;
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding: clamp(28px, 3vw, 44px);
+}
+
+body.home-flagship .portal-card-arrow {
+  align-self: flex-end;
+  width: 50px;
+  height: 50px;
+  background: rgba(12, 10, 9, 0.62);
+  border-color: rgba(216, 180, 128, 0.44);
+}
+
+/* WebGL 液态绸缎水波画布精确定位于图片层上方、文案层下方 */
+[data-webgl-ripple] {
+  position: relative;
+}
+
+.webgl-ripple-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+
+/* WebGL 接管微幅柔焦推进时禁用 CSS 同帧缩放，杜绝任何画面跳变 */
+.has-webgl-ripple:hover img,
+.has-webgl-ripple:hover .portal-card-media img {
+  transform: none !important;
+}
+
+.philosophy-badge {
+  z-index: 2;
+}
+
+.philosophy-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: var(--accent-vermilion);
+  margin-bottom: 14px;
+}
+
+.philosophy-kicker::before {
+  content: "";
+  width: 20px;
+  height: 1px;
+  background: var(--accent-vermilion);
+}
+
+.philosophy-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border-light-strong);
+}
+
+.philosophy-metrics strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "lnum" 1, "tnum" 1;
+}
+
+.philosophy-metrics span {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   5. 第三幕连续暗黑大展：名师团队升级为深漆黑金策展名录（去冗余双横线）
+   -------------------------------------------------------------------------- */
+body.home-flagship #mentors.section {
+  background: #0C0A09;
+  color: var(--text-on-dark);
+  border-top: 1px solid var(--border-dark);
+}
+
+body.home-flagship #mentors .section-header {
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: clamp(28px, 3.2vw, 44px);
+}
+
+body.home-flagship #mentors .section-title {
+  color: #FAF6F0;
+}
+
+body.home-flagship #mentors .section-desc {
+  color: var(--text-on-dark-muted);
+}
+
+body.home-flagship #mentors .mentor-card {
+  border-top-color: rgba(194, 162, 116, 0.24);
+}
+
+body.home-flagship #mentors .mentor-role {
+  color: var(--accent-bronze);
+}
+
+body.home-flagship #mentors .mentor-name {
+  color: #FAF6F0;
+}
+
+body.home-flagship #mentors .mentor-Alma {
+  color: var(--text-on-dark-subtle);
+  border-bottom-color: var(--border-dark);
+}
+
+body.home-flagship #mentors .mentor-bio {
+  color: var(--text-on-dark-muted);
+}
+
+body.home-flagship #mentors .mentor-photo {
+  border: 1px solid rgba(244, 239, 232, 0.14);
+}
+
+/* --------------------------------------------------------------------------
+   6. 2026 原生 CSS Scroll-Driven Animations (animation-timeline: view())
+      画作随滚动如长卷/剧场幕布般纯 GPU 合成器揭幕（零主线程开销）
+   -------------------------------------------------------------------------- */
+@keyframes jwt-handscroll-unfurl {
+  0% {
+    clip-path: inset(11% 4% 11% 4% round 4px);
+    transform: scale(0.97);
+    opacity: 0.72;
+  }
+  100% {
+    clip-path: inset(0% 0% 0% 0% round 4px);
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .philosophy-media,
+  .course-card-thumb,
+  .showcase-thumb,
+  .mentor-photo {
+    animation: jwt-handscroll-unfurl linear both;
+    animation-timeline: view();
+    animation-range: entry 4% cover 34%;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   响应式与无障碍降级
+   -------------------------------------------------------------------------- */
+@media (max-width: 1120px) {
+  .hero-portal-dock-inner {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .hero-dock-status {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  body.home-flagship .hero-section {
+    min-height: 620px;
+    height: auto;
+    padding-top: calc(var(--header-height) + 44px);
+    padding-bottom: 36px;
+  }
+  .hero-portal-dock {
+    position: relative;
+    margin-top: 32px;
+  }
+  .hero-portal-dock-inner {
+    grid-template-columns: 1fr;
+  }
+  .hero-dock-portal,
+  .hero-dock-portal + .hero-dock-portal {
+    padding: 16px 0;
+    border-right: none;
+    border-bottom: 1px solid rgba(244, 239, 232, 0.1);
+  }
+  .hero-dock-portal:last-of-type {
+    border-bottom: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage-curtain {
+    display: none !important;
+  }
+  .webgl-ripple-canvas {
+    display: none !important;
+  }
+  .philosophy-media,
+  .course-card-thumb,
+  .showcase-thumb,
+  .mentor-photo {
+    animation: none !important;
+    clip-path: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
